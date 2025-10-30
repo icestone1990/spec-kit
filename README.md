@@ -244,6 +244,7 @@ Additional commands for enhanced quality and validation:
 | Command              | Description                                                           |
 |----------------------|-----------------------------------------------------------------------|
 | `/speckit.clarify`   | Clarify underspecified areas (recommended before `/speckit.plan`; formerly `/quizme`) |
+| `/speckit.explore`   | Explore technical architecture options through interactive discussion (run after `/speckit.specify`, before `/speckit.plan`) |
 | `/speckit.analyze`   | Cross-artifact consistency & coverage analysis (run after `/speckit.tasks`, before `/speckit.implement`) |
 | `/speckit.checklist` | Generate custom quality checklists that validate requirements completeness, clarity, and consistency (like "unit tests for English") |
 
@@ -437,7 +438,7 @@ At this stage, your project folder contents should resemble the following:
         └── tasks-template.md
 ```
 
-### **STEP 3:** Functional specification clarification (required before planning)
+### **STEP 3:** Functional specification clarification (optional but recommended before planning)
 
 With the baseline specification created, you can go ahead and clarify any of the requirements that were not captured properly within the first shot attempt.
 
@@ -446,7 +447,8 @@ You should run the structured clarification workflow **before** creating a techn
 Preferred order:
 
 1. Use `/speckit.clarify` (structured) – sequential, coverage-based questioning that records answers in a Clarifications section.
-2. Optionally follow up with ad-hoc free-form refinement if something still feels vague.
+2. Optionally use `/speckit.explore` (interactive architecture exploration) – discuss and document technical architecture decisions before planning.
+3. Optionally follow up with ad-hoc free-form refinement if something still feels vague.
 
 If you intentionally want to skip clarification (e.g., spike or exploratory prototype), explicitly state that so the agent doesn't block on missing clarifications.
 
@@ -458,13 +460,27 @@ tasks for each one randomly distributed into different states of completion. Mak
 one task in each stage of completion.
 ```
 
-You should also ask Claude Code to validate the **Review & Acceptance Checklist**, checking off the things that are validated/pass the requirements, and leave the ones that are not unchecked. The following prompt can be used:
+**Optional: Explore Technical Architecture**
+
+If you have multiple viable technical options and want to explore them systematically before planning, use `/speckit.explore`:
+
+```text
+/speckit.explore
+```
+
+This will guide you through an interactive process to:
+- Identify key technical decision points (backend, frontend, database, architecture patterns, etc.)
+- Present 2-3 viable options for each decision with pros/cons
+- Document your choices with rationale
+- Generate an `exploration.md` file that `/speckit.plan` will automatically use as constraints
+
+You should also ask your AI agent to validate the **Review & Acceptance Checklist**, checking off the things that are validated/pass the requirements, and leave the ones that are not unchecked. The following prompt can be used:
 
 ```text
 Read the review and acceptance checklist, and check off each item in the checklist if the feature spec meets the criteria. Leave it empty if it does not.
 ```
 
-It's important to use the interaction with Claude Code as an opportunity to clarify and ask questions around the specification - **do not treat its first attempt as final**.
+It's important to use the interaction with your AI agent as an opportunity to clarify and ask questions around the specification - **do not treat its first attempt as final**.
 
 ### **STEP 4:** Generate a plan
 
