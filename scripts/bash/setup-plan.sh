@@ -47,15 +47,24 @@ else
     touch "$IMPL_PLAN"
 fi
 
+# Check for project context file
+PROJECT_CONTEXT="$REPO_ROOT/.specify/memory/project-context.md"
+HAS_PROJECT_CONTEXT="false"
+if [[ -f "$PROJECT_CONTEXT" ]]; then
+    HAS_PROJECT_CONTEXT="true"
+fi
+
 # Output results
 if $JSON_MODE; then
-    printf '{"FEATURE_SPEC":"%s","IMPL_PLAN":"%s","SPECS_DIR":"%s","BRANCH":"%s","HAS_GIT":"%s"}\n' \
-        "$FEATURE_SPEC" "$IMPL_PLAN" "$FEATURE_DIR" "$CURRENT_BRANCH" "$HAS_GIT"
+    printf '{"FEATURE_SPEC":"%s","IMPL_PLAN":"%s","SPECS_DIR":"%s","BRANCH":"%s","HAS_GIT":"%s","PROJECT_CONTEXT":"%s","HAS_PROJECT_CONTEXT":"%s"}\n' \
+        "$FEATURE_SPEC" "$IMPL_PLAN" "$FEATURE_DIR" "$CURRENT_BRANCH" "$HAS_GIT" "$PROJECT_CONTEXT" "$HAS_PROJECT_CONTEXT"
 else
     echo "FEATURE_SPEC: $FEATURE_SPEC"
     echo "IMPL_PLAN: $IMPL_PLAN" 
     echo "SPECS_DIR: $FEATURE_DIR"
     echo "BRANCH: $CURRENT_BRANCH"
     echo "HAS_GIT: $HAS_GIT"
+    echo "PROJECT_CONTEXT: $PROJECT_CONTEXT"
+    echo "HAS_PROJECT_CONTEXT: $HAS_PROJECT_CONTEXT"
 fi
 

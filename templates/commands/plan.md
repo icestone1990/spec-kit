@@ -18,16 +18,21 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Outline
 
-1. **Setup**: Run `{SCRIPT}` from repo root and parse JSON for FEATURE_SPEC, IMPL_PLAN, SPECS_DIR, BRANCH. For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot' (or double-quote if possible: "I'm Groot").
+1. **Setup**: Run `{SCRIPT}` from repo root and parse JSON for FEATURE_SPEC, IMPL_PLAN, SPECS_DIR, BRANCH, PROJECT_CONTEXT, HAS_PROJECT_CONTEXT. For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot' (or double-quote if possible: "I'm Groot").
 
 2. **Load context**: 
    - Read FEATURE_SPEC (required)
    - Read `/memory/constitution.md` (required)
+   - **IF HAS_PROJECT_CONTEXT is true**: Read PROJECT_CONTEXT for existing technology stack, conventions, and architectural decisions. This provides the default technical context.
    - Read `{SPECS_DIR}/exploration.md` (optional - if exists, use documented decisions as constraints and architectural guidance)
    - Load IMPL_PLAN template (already copied)
 
 3. **Execute plan workflow**: Follow the structure in IMPL_PLAN template to:
-   - Fill Technical Context (mark unknowns as "NEEDS CLARIFICATION")
+   - Fill Technical Context:
+     - **If project-context.md exists**: Use its tech stack (language, framework, database, etc.) as defaults
+     - User input in $ARGUMENTS can override project-context.md defaults
+     - Mark unknowns as "NEEDS CLARIFICATION"
+     - Ensure consistency with project-context.md conventions unless explicitly overridden
    - Fill Constitution Check section from constitution
    - Evaluate gates (ERROR if violations unjustified)
    - Phase 0: Generate research.md (resolve all NEEDS CLARIFICATION)

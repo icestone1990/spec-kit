@@ -21,6 +21,14 @@ uvx --from git+https://github.com/github/spec-kit.git specify init <PROJECT_NAME
 uvx --from git+https://github.com/github/spec-kit.git specify init <PROJECT_NAME> --script sh  # Force POSIX shell
 ```
 
+**Optional but recommended**: Create a project context file with `/speckit.context` to store your existing technology stack and conventions:
+
+```bash
+/speckit.context
+```
+
+This creates `/memory/project-context.md` which will be automatically used in subsequent commands to provide consistent technical context.
+
 ### 2. Create the Spec
 
 Use the `/speckit.specify` command to describe what you want to build. Focus on the **what** and **why**, not the tech stack.

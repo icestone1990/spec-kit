@@ -42,6 +42,10 @@ if (Test-Path $template) {
     New-Item -ItemType File -Path $paths.IMPL_PLAN -Force | Out-Null
 }
 
+# Check for project context file
+$projectContext = Join-Path $paths.REPO_ROOT '.specify/memory/project-context.md'
+$hasProjectContext = Test-Path $projectContext
+
 # Output results
 if ($Json) {
     $result = [PSCustomObject]@{ 
@@ -50,6 +54,8 @@ if ($Json) {
         SPECS_DIR = $paths.FEATURE_DIR
         BRANCH = $paths.CURRENT_BRANCH
         HAS_GIT = $paths.HAS_GIT
+        PROJECT_CONTEXT = $projectContext
+        HAS_PROJECT_CONTEXT = $hasProjectContext.ToString().ToLower()
     }
     $result | ConvertTo-Json -Compress
 } else {
@@ -58,5 +64,7 @@ if ($Json) {
     Write-Output "SPECS_DIR: $($paths.FEATURE_DIR)"
     Write-Output "BRANCH: $($paths.CURRENT_BRANCH)"
     Write-Output "HAS_GIT: $($paths.HAS_GIT)"
+    Write-Output "PROJECT_CONTEXT: $projectContext"
+    Write-Output "HAS_PROJECT_CONTEXT: $($hasProjectContext.ToString().ToLower())"
 }
 

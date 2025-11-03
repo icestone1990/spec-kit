@@ -86,6 +86,12 @@ uvx --from git+https://github.com/github/spec-kit.git specify init <PROJECT_NAME
 
 Launch your AI assistant in the project directory. The `/speckit.*` commands are available in the assistant.
 
+**Optional but recommended**: Use the **`/speckit.context`** command to create a project context file that stores your existing technology stack, conventions, and architectural decisions. This context will be automatically used by subsequent commands (especially `/speckit.plan`).
+
+```bash
+/speckit.context
+```
+
 Use the **`/speckit.constitution`** command to create your project's governing principles and development guidelines that will guide all subsequent development.
 
 ```bash
