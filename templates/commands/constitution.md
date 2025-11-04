@@ -1,78 +1,120 @@
 ---
-description: Create or update the project constitution from interactive or provided principle inputs, ensuring all dependent templates stay in sync
+description: 从交互式或提供的原则输入创建或更新项目宪法，确保所有依赖模板保持同步
 ---
 
-## User Input
+## 用户输入
 
 ```text
 $ARGUMENTS
 ```
 
-You **MUST** consider the user input before proceeding (if not empty).
+您**必须**在继续之前考虑用户输入 (如果不为空)。
 
-## Outline
+## 大纲
 
-You are updating the project constitution at `/memory/constitution.md`. This file is a TEMPLATE containing placeholder tokens in square brackets (e.g. `[PROJECT_NAME]`, `[PRINCIPLE_1_NAME]`). Your job is to (a) collect/derive concrete values, (b) fill the template precisely, and (c) propagate any amendments across dependent artifacts.
+您正在更新 `/memory/constitution.md` 处的项目宪法。此文件是包含方括号中占位符标记的模板 (例如 `[PROJECT_NAME]`、`[PRINCIPLE_1_NAME]`)。您的工作是 (a) 收集/派生具体值，(b) 精确填充模板，(c) 在依赖工件中传播任何修订。
 
-Follow this execution flow:
+遵循此执行流程：
 
-1. Load the existing constitution template at `/memory/constitution.md`.
-   - Identify every placeholder token of the form `[ALL_CAPS_IDENTIFIER]`.
-   **IMPORTANT**: The user might require less or more principles than the ones used in the template. If a number is specified, respect that - follow the general template. You will update the doc accordingly.
+1. 加载 `/memory/constitution.md` 处的现有宪法模板。
+   - 识别 `[ALL_CAPS_IDENTIFIER]` 形式的每个占位符标记。
+   **重要**: 用户可能需要比模板中使用的更少或更多的原则。如果指定了数字，请尊重该数字 - 遵循通用模板。您将相应地更新文档。
 
-2. Collect/derive values for placeholders:
-   - If user input (conversation) supplies a value, use it.
-   - Otherwise infer from existing repo context (README, docs, prior constitution versions if embedded).
-   - For governance dates: `RATIFICATION_DATE` is the original adoption date (if unknown ask or mark TODO), `LAST_AMENDED_DATE` is today if changes are made, otherwise keep previous.
-   - `CONSTITUTION_VERSION` must increment according to semantic versioning rules:
-     - MAJOR: Backward incompatible governance/principle removals or redefinitions.
-     - MINOR: New principle/section added or materially expanded guidance.
-     - PATCH: Clarifications, wording, typo fixes, non-semantic refinements.
-   - If version bump type ambiguous, propose reasoning before finalizing.
+2. 收集/派生占位符的值：
+   - 如果用户输入 (对话) 提供了值，请使用它。
+   - 否则从现有仓库上下文 (README、文档、如果嵌入的先前宪法版本) 推断。
+   - 对于治理日期: `RATIFICATION_DATE` 是原始采用日期 (如果未知询问或标记 TODO)，`LAST_AMENDED_DATE` 是今天如果进行了更改，否则保持先前状态。
+   - `CONSTITUTION_VERSION` 必须根据语义版本控制规则递增：
+     - 主要: 向后不兼容的治理/原则删除或重新定义。
+     - 次要: 添加新原则/部分或实质性扩展指导。
+     - 补丁: 澄清、措辞、拼写修复、非语义细化。
+   - 如果版本升级类型不明确，请在最终确定前提出理由。
 
-3. Draft the updated constitution content:
-   - Replace every placeholder with concrete text (no bracketed tokens left except intentionally retained template slots that the project has chosen not to define yet—explicitly justify any left).
-   - Preserve heading hierarchy and comments can be removed once replaced unless they still add clarifying guidance.
-   - Ensure each Principle section: succinct name line, paragraph (or bullet list) capturing non‑negotiable rules, explicit rationale if not obvious.
-   - Ensure Governance section lists amendment procedure, versioning policy, and compliance review expectations.
+3. 起草更新的宪法内容：
+   - 用具体文本替换每个占位符 (除了项目选择不定义的故意保留的模板槽外，不要留下括号标记 - 明确证明任何留下的标记)。
+   - 保留标题层次结构，一旦替换可以删除评论，除非它们仍然添加澄清指导。
+   - 确保每个原则部分: 简洁的名称行、段落 (或项目符号列表) 捕获不可协商的规则、如果不明显则包含明确理由。
+   - 确保治理部分列出修订程序、版本控制政策和合规审查期望。
 
-4. Consistency propagation checklist (convert prior checklist into active validations):
-   - Read `/templates/plan-template.md` and ensure any "Constitution Check" or rules align with updated principles.
-   - Read `/templates/spec-template.md` for scope/requirements alignment—update if constitution adds/removes mandatory sections or constraints.
-   - Read `/templates/tasks-template.md` and ensure task categorization reflects new or removed principle-driven task types (e.g., observability, versioning, testing discipline).
-   - Read each command file in `/templates/commands/*.md` (including this one) to verify no outdated references (agent-specific names like CLAUDE only) remain when generic guidance is required.
-   - Read any runtime guidance docs (e.g., `README.md`, `docs/quickstart.md`, or agent-specific guidance files if present). Update references to principles changed.
+4. 一致性传播检查清单 (将先前检查清单转换为活动验证)：
+   - 读取 `/templates/plan-template.md` 并确保任何"宪法检查"或规则与更新后的原则一致。
+   - 读取 `/templates/spec-template.md` 以进行范围/需求对齐 - 如果宪法添加/删除强制部分或约束，请更新。
+   - 读取 `/templates/tasks-template.md` 并确保任务分类反映新的或删除的原则驱动任务类型 (例如，可观察性、版本控制、测试规范)。
+   - 读取 `/templates/commands/*.md` 中的每个命令文件 (包括此文件) 以验证没有过时的引用 (仅特定于代理的名称如 CLAUDE) 在需要通用指导时保留。
+   - 读取任何运行时指导文档 (例如，`README.md`、`docs/quickstart.md` 或如果存在的代理特定指导文件)。更新对已更改原则的引用。
 
-5. Produce a Sync Impact Report (prepend as an HTML comment at top of the constitution file after update):
-   - Version change: old → new
-   - List of modified principles (old title → new title if renamed)
-   - Added sections
-   - Removed sections
-   - Templates requiring updates (✅ updated / ⚠ pending) with file paths
-   - Follow-up TODOs if any placeholders intentionally deferred.
+5. 生成同步影响报告 (在更新后作为 HTML 注释添加到宪法文件顶部)：
+   - 版本更改: 旧 → 新
+   - 修改的原则列表 (如果重命名，旧标题 → 新标题)
+   - 添加的部分
+   - 删除的部分
+   - 需要同步的模板文件
+   - 高影响更改的简要说明
 
-6. Validation before final output:
-   - No remaining unexplained bracket tokens.
-   - Version line matches report.
-   - Dates ISO format YYYY-MM-DD.
-   - Principles are declarative, testable, and free of vague language ("should" → replace with MUST/SHOULD rationale where appropriate).
+6. 将更新的宪法写回 `/memory/constitution.md`。
 
-7. Write the completed constitution back to `/memory/constitution.md` (overwrite).
+7. 报告完成：
+   - 版本更改摘要
+   - 修改/添加/删除的原则计数
+   - 同步影响摘要
+   - 下一步: 提醒用户运行依赖命令以查看更新后的模板
 
-8. Output a final summary to the user with:
-   - New version and bump rationale.
-   - Any files flagged for manual follow-up.
-   - Suggested commit message (e.g., `docs: amend constitution to vX.Y.Z (principle additions + governance update)`).
+## 宪法更新指南
 
-Formatting & Style Requirements:
+### 原则质量标准
 
-- Use Markdown headings exactly as in the template (do not demote/promote levels).
-- Wrap long rationale lines to keep readability (<100 chars ideally) but do not hard enforce with awkward breaks.
-- Keep a single blank line between sections.
-- Avoid trailing whitespace.
+每个原则应该：
+- 有一个清晰、可操作的名称
+- 定义不可协商的规则 (必须/应该)
+- 包括实施理由
+- 具体到足以验证合规性
+- 与项目目标一致
 
-If the user supplies partial updates (e.g., only one principle revision), still perform validation and version decision steps.
+### 版本控制政策
 
-If critical info missing (e.g., ratification date truly unknown), insert `TODO(<FIELD_NAME>): explanation` and include in the Sync Impact Report under deferred items.
+- **主要版本 (X.0.0)**: 治理模型的重大更改，原则重新定义，向后不兼容的更改
+- **次要版本 (X.Y.0)**: 新原则，扩展现有原则，新的强制要求
+- **补丁版本 (X.Y.Z)**: 澄清、措辞改进、拼写修复、非语义更改
 
-Do not create a new template; always operate on the existing `/memory/constitution.md` file.
+### 同步要求
+
+更新宪法后，必须验证：
+- 计划模板中的宪法检查与更新后的原则一致
+- 规范模板包含任何新的强制部分
+- 任务模板反映新的原则驱动要求
+- 命令模板不包含过时的引用
+
+### 治理权威
+
+宪法：
+- 取代所有其他项目实践
+- 需要明确的流程进行修订
+- 必须定期审查合规性
+- 应随项目发展而发展
+- 为所有技术决策提供框架
+
+## 示例原则结构
+
+**示例原则**: "测试优先 (不可协商)"
+- **规则**: TDD 强制：编写测试 → 用户批准 → 测试失败 → 然后实施
+- **理由**: 确保需求清晰且可测试，然后再投入实施
+- **验证**: 所有任务必须包括测试要求，验收需要测试通过
+
+**示例原则**: "库优先架构"
+- **规则**: 每个功能都作为独立库开始；库必须是自包含的且可独立测试
+- **理由**: 促进模块化、可重用性和清晰的关注点分离
+- **验证**: 功能实施遵循库结构，不是单体设计
+
+## 同步影响报告模板
+
+```html
+<!--
+宪法同步影响报告
+版本: 1.0.0 → 1.1.0
+修改的原则: 3 (测试优先, 库优先, 可观察性)
+添加: 1 (安全优先)
+删除: 0
+模板同步需要: plan.md, spec.md, tasks.md
+高影响: 新的安全要求影响所有未来功能
+-->
+```

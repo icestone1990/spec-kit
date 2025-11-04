@@ -1,65 +1,65 @@
-# Project Context Feature
+# 项目上下文功能
 
-## Overview
+## 概述
 
-The `/speckit.context` command creates and manages a project context file that stores existing project information. This provides consistent technical context across all Spec Kit operations, eliminating the need to repeatedly specify your technology stack for each feature.
+`/speckit.context` 命令创建和管理项目上下文文件，该文件存储现有项目信息。这为所有 Spec Kit 操作提供一致的技术上下文，无需为每个功能重复指定技术栈。
 
-## Purpose
+## 目的
 
-The project context file (`/memory/project-context.md`) serves as the single source of truth for:
+项目上下文文件 (`/memory/project-context.md`) 用作以下方面的单一事实来源：
 
-- **Current Technology Stack**: Language, framework, database, and primary dependencies
-- **Development Environment**: Build commands, environment setup, and common commands
-- **Code Style Guidelines**: Formatting rules, naming conventions, and best practices
-- **Testing Guidelines**: Test requirements, coverage targets, and test structure
-- **Repository Etiquette**: Branch naming, commit conventions, and merge strategies
-- **Known Issues & Workarounds**: Project-specific gotchas and solutions
-- **Architecture Decisions**: Patterns, principles, and structural guidelines
+- **当前技术栈**：语言、框架、数据库和主要依赖项
+- **开发环境**：构建命令、环境设置和常用命令
+- **代码风格指南**：格式化规则、命名约定和最佳实践
+- **测试指南**：测试要求、覆盖目标和测试结构
+- **仓库规范**：分支命名、提交约定和合并策略
+- **已知问题和解决方案**：项目特定的陷阱和解决方案
+- **架构决策**：模式、原则和结构指南
 
-## Workflow Integration
+## 工作流集成
 
-### Recommended Workflow Order
+### 推荐的工作流顺序
 
 ```bash
-# Step 0: Create project context (one-time setup)
+# 第 0 步：创建项目上下文（一次性设置）
 /speckit.context
 
-# Step 1: Create constitution (project principles)
+# 第 1 步：创建宪法（项目原则）
 /speckit.constitution
 
-# Step 2: Create feature specification
-/speckit.specify Add email notification system
+# 第 2 步：创建功能规范
+/speckit.specify 添加电子邮件通知系统
 
-# Step 3: Generate implementation plan (automatically uses context)
+# 第 3 步：生成实施计划（自动使用上下文）
 /speckit.plan
 
-# Step 4: Create tasks and implement
+# 第 4 步：创建任务并实施
 /speckit.tasks
 /speckit.implement
 ```
 
-## Usage
+## 用法
 
-### Creating Project Context
+### 创建项目上下文
 
-Run the command to create your project context:
+运行命令以创建项目上下文：
 
 ```bash
 /speckit.context
 ```
 
-The AI agent will:
-1. Check if a context file already exists
-2. Try to infer your technology stack from project files:
-   - `pyproject.toml`, `package.json`, `Cargo.toml`, etc.
-   - Main application files for framework identification
-   - Database configuration files
-3. Create `/memory/project-context.md` with detected information
-4. Leave TODO comments for information that couldn't be inferred
+AI 代理将：
+1. 检查上下文文件是否已存在
+2. 尝试从项目文件推断技术栈：
+   - `pyproject.toml`、`package.json`、`Cargo.toml` 等
+   - 用于框架识别的主应用程序文件
+   - 数据库配置文件
+3. 创建 `/memory/project-context.md` 并包含检测到的信息
+4. 为无法推断的信息留下 TODO 注释
 
-### Manual Interactive Creation
+### 手动交互式创建
 
-If you prefer to run the script manually in interactive mode:
+如果您更喜欢以交互模式手动运行脚本：
 
 ```bash
 # Bash/Zsh
@@ -69,84 +69,84 @@ bash scripts/bash/init-project-context.sh
 pwsh scripts/powershell/init-project-context.ps1
 ```
 
-### Updating Project Context
+### 更新项目上下文
 
-To update the context after technology stack changes:
+要在技术栈更改后更新上下文：
 
 ```bash
-/speckit.context Update: Added Redis for caching, upgraded to Python 3.12
+/speckit.context 更新：添加了 Redis 用于缓存，升级到 Python 3.12
 ```
 
-The AI agent will merge your updates with the existing context.
+AI 代理会将您的更新与现有上下文合并。
 
-## Integration with `/speckit.plan`
+## 与 `/speckit.plan` 集成
 
-When you run `/speckit.plan`, it automatically:
+当您运行 `/speckit.plan` 时，它会自动：
 
-1. Checks if `project-context.md` exists
-2. Reads the technology stack and conventions
-3. Uses them as defaults when filling the Technical Context section
-4. Allows you to override defaults with specific requirements in your plan input
+1. 检查 `project-context.md` 是否存在
+2. 读取技术栈和约定
+3. 在填写技术上下文部分时将其用作默认值
+4. 允许您在计划输入中用特定要求覆盖默认值
 
-### Example
+### 示例
 
-**With project-context.md:**
+**使用 project-context.md：**
 ```markdown
-# Project Context
-Language/Version: Python 3.11
-Primary Framework: FastAPI
-Database: PostgreSQL 15
+# 项目上下文
+语言/版本：Python 3.11
+主要框架：FastAPI
+数据库：PostgreSQL 15
 ```
 
-**Running `/speckit.plan`:**
+**运行 `/speckit.plan`：**
 ```bash
-/speckit.plan Add Celery for async email tasks
+/speckit.plan 添加基于 JWT 的身份验证
 ```
 
-**Result**: The AI agent automatically knows to use Python 3.11, FastAPI, and PostgreSQL, and adds Celery to this existing stack.
+**结果**：AI 代理自动知道使用 Python 3.11、FastAPI 和 PostgreSQL，并在此现有技术栈中添加 Celery。
 
-**Without project-context.md**, you would need to specify everything:
+**不使用 project-context.md**，您需要指定所有内容：
 ```bash
-/speckit.plan Use Python 3.11, FastAPI, PostgreSQL 15, and add Celery for async email tasks
+/speckit.plan 使用 Python 3.11、FastAPI、PostgreSQL 15，并添加用于异步电子邮件任务的 Celery
 ```
 
-## Benefits
+## 好处
 
-### 1. **One-Time Configuration**
-Set up your tech stack once, use it for all features.
+### 1. **一次性配置**
+设置技术栈一次，用于所有功能。
 
-### 2. **Consistency Guarantee**
-All features automatically use the same technology stack, avoiding drift.
+### 2. **一致性保证**
+所有功能自动使用相同的技术栈，避免漂移。
 
-### 3. **Reduced Repetition**
-Stop re-entering the same information for every feature.
+### 3. **减少重复**
+停止为每个功能重新输入相同信息。
 
-### 4. **Better Context for AI**
-Agents understand your project conventions, architectural patterns, and known issues.
+### 4. **更好的 AI 上下文**
+代理了解项目约定、架构模式和已知问题。
 
-### 5. **Flexible Override**
-Can still override defaults when needed for specific features.
+### 5. **灵活覆盖**
+在需要时仍可以覆盖特定功能的默认值。
 
-## File Structure
+## 文件结构
 
 ```
 .specify/
 ├── memory/
-│   ├── constitution.md          # Project principles
-│   └── project-context.md       # Technology stack & conventions (NEW)
+│   ├── constitution.md          # 项目原则
+│   └── project-context.md       # 技术栈和约定（新增）
 ├── templates/
 │   └── project-context-template.md
 └── specs/
     └── 001-feature-name/
         ├── spec.md
-        └── plan.md              # Uses project-context.md automatically
+        └── plan.md              # 自动使用 project-context.md
 ```
 
-## Smart Detection Examples
+## 智能检测示例
 
-### Python Project
+### Python 项目
 
-The AI agent detects from `pyproject.toml`:
+AI 代理从 `pyproject.toml` 检测：
 
 ```toml
 [project]
@@ -154,14 +154,14 @@ requires-python = ">=3.11"
 dependencies = ["fastapi", "sqlalchemy", "psycopg2"]
 ```
 
-**Inferred Context:**
-- Language: Python 3.11
-- Framework: FastAPI
-- Database: PostgreSQL
+**推断的上下文：**
+- 语言：Python 3.11
+- 框架：FastAPI
+- 数据库：PostgreSQL
 
-### Node.js Project
+### Node.js 项目
 
-The AI agent detects from `package.json`:
+AI 代理从 `package.json` 检测：
 
 ```json
 {
@@ -173,14 +173,14 @@ The AI agent detects from `package.json`:
 }
 ```
 
-**Inferred Context:**
-- Language: Node.js 18
-- Framework: Express
-- Database: MongoDB
+**推断的上下文：**
+- 语言：Node.js 18
+- 框架：Express
+- 数据库：MongoDB
 
-### Rust Project
+### Rust 项目
 
-The AI agent detects from `Cargo.toml`:
+AI 代理从 `Cargo.toml` 检测：
 
 ```toml
 [package]
@@ -191,139 +191,138 @@ actix-web = "4.4"
 sqlx = { version = "0.7", features = ["postgres"] }
 ```
 
-**Inferred Context:**
-- Language: Rust 1.75
-- Framework: Actix-web
-- Database: PostgreSQL
+**推断的上下文：**
+- 语言：Rust 1.75
+- 框架：Actix-web
+- 数据库：PostgreSQL
 
-## Best Practices
+## 最佳实践
 
-### 1. Create Early
-Run `/speckit.context` before creating your first feature specification.
+### 1. 尽早创建
+在创建第一个功能规范之前运行 `/speckit.context`。
 
-### 2. Be Specific About Versions
-Include exact version numbers to help with compatibility decisions.
+### 2. 具体说明版本
+包含确切的版本号以帮助兼容性决策。
 
-### 3. Document Conventions
-Fill in the optional sections (Code Style, Testing, Repository Etiquette).
+### 3. 记录约定
+填写可选部分（代码风格、测试、仓库规范）。
 
-### 4. Keep Updated
-Update the file when you adopt new technologies or change conventions.
+### 4. 保持更新
+采用新技术或更改约定时更新文件。
 
-### 5. Include Workarounds
-Document known issues to prevent AI agents from suggesting problematic approaches.
+### 5. 包含解决方案
+记录已知问题以防止 AI 代理建议有问题的方法。
 
-## Template Sections
+## 模板部分
 
-### Required Sections
-- **Current Technology Stack**: Core technologies and versions
-- **Primary Dependencies**: Key libraries and frameworks
+### 必需部分
+- **当前技术栈**：核心技术和版本
+- **主要依赖项**：关键库和框架
 
-### Optional Sections (Highly Recommended)
-- **Development Environment**: Setup instructions and common commands
-- **Project Structure**: Directory layout and organization
-- **Code Style Guidelines**: Formatting and naming conventions
-- **Testing Guidelines**: Test requirements and structure
-- **Repository Etiquette**: Git workflow and conventions
-- **Known Issues & Workarounds**: Project-specific gotchas
-- **Architecture Decisions**: Patterns and principles
+### 可选部分（强烈推荐）
+- **开发环境**：设置说明和常用命令
+- **项目结构**：目录布局和结构
+- **代码风格指南**：格式化和命名约定
+- **测试指南**：测试要求和结构
+- **仓库规范**：Git 工作流和约定
+- **已知问题和解决方案**：项目特定的陷阱
+- **架构决策**：模式和原则
 
-## Technical Implementation
+## 技术实现
 
-### Scripts
+### 脚本
 
-- **Bash**: `scripts/bash/init-project-context.sh`
-- **PowerShell**: `scripts/powershell/init-project-context.ps1`
+- **Bash**：`scripts/bash/init-project-context.sh`
+- **PowerShell**：`scripts/powershell/init-project-context.ps1`
 
-Both scripts support:
-- `--json` / `-Json`: Output in JSON format for AI agents
-- `--help` / `-Help`: Display usage information
-- Interactive mode for manual setup
-- Automatic detection mode for AI agents
+两个脚本都支持：
+- `--json` / `-Json`：为 AI 代理输出 JSON 格式
+- `--help` / `-Help`：显示使用信息
+- 手动设置的交互模式
+- AI 代理的自动检测模式
 
-### Command Template
+### 命令模板
 
-- **Location**: `templates/commands/context.md`
-- **Description**: Guides AI agents through context creation
-- **Features**: Smart detection, inference, and update capabilities
+- **位置**：`templates/commands/context.md`
+- **描述**：指导 AI 代理完成上下文创建
+- **功能**：智能检测、推断和更新功能
 
-### Integration Points
+### 集成点
 
-1. **setup-plan.sh/ps1**: Adds `PROJECT_CONTEXT` and `HAS_PROJECT_CONTEXT` to JSON output
-2. **plan.md**: Reads and uses project context when available
-3. **All commands**: Can reference project context for consistency
+1. **setup-plan.sh/ps1**：将 `PROJECT_CONTEXT` 和 `HAS_PROJECT_CONTEXT` 添加到 JSON 输出
+2. **plan.md**：在可用时读取和使用项目上下文
+3. **所有命令**：可以引用项目上下文以保持一致性
 
-## Example Session
+## 示例会话
 
 ```bash
-# Initialize project
+# 初始化项目
 specify init my-web-app
 
-# Create project context
+# 创建项目上下文
 /speckit.context
 
-# AI detects and creates:
-# ✓ Language: Python 3.11
-# ✓ Framework: FastAPI
-# ✓ Database: PostgreSQL 15
-# ✓ Created: /memory/project-context.md
+# AI 检测并创建：
+# ✓ 语言：Python 3.11
+# ✓ 框架：FastAPI
+# ✓ 数据库：PostgreSQL 15
+# ✓ 已创建：/memory/project-context.md
 
-# Review and customize
-# (Edit /memory/project-context.md to add conventions)
+# 审查和自定义
+# （编辑 /memory/project-context.md 以添加约定）
 
-# Create feature (no tech stack needed!)
-/speckit.specify Add user authentication system
+# 创建功能（不需要技术栈！）
+/speckit.specify 添加用户身份验证系统
 
-# Generate plan (automatically uses context)
-/speckit.plan Add JWT-based authentication
-# AI knows to use Python 3.11, FastAPI, PostgreSQL automatically
+# 生成计划（自动使用上下文）
+/speckit.plan 添加基于 JWT 的身份验证
+# AI 自动知道使用 Python 3.11、FastAPI、PostgreSQL
 
-# Implement
+# 实施
 /speckit.tasks
 /speckit.implement
 ```
 
-## Troubleshooting
+## 故障排除
 
-### Context File Already Exists
+### 上下文文件已存在
 
-If you run `/speckit.context` and the file exists:
-- **Interactive mode**: Prompts to overwrite
-- **AI agent mode**: Returns existing file path without changes
+如果您运行 `/speckit.context` 且文件已存在：
+- **交互模式**：提示覆盖
+- **AI 代理模式**：返回现有文件路径而不更改
 
-### Template Not Found
+### 模板未找到
 
-Error: `Template not found at: .specify/templates/project-context-template.md`
+错误：`Template not found at: .specify/templates/project-context-template.md`
 
-**Solution**: Ensure you've initialized the project with `specify init` first.
+**解决方案**：确保您已首先使用 `specify init` 初始化项目。
 
-### Inference Fails
+### 推断失败
 
-If AI cannot detect your tech stack:
-- Provide explicit input: `/speckit.context Python 3.11, FastAPI, PostgreSQL`
-- Or edit the file manually after creation
+如果 AI 无法检测您的技术栈：
+- 提供显式输入：`/speckit.context Python 3.11, FastAPI, PostgreSQL`
+- 或在创建后手动编辑文件
 
-## FAQ
+## 常见问题
 
-**Q: Do I need to create project context for every feature?**  
-A: No! Create it once for your project, and all features will use it.
+**问：我需要为每个功能创建项目上下文吗？**
+答：不！为您的项目创建一次，所有功能都将使用它。
 
-**Q: Can I override project context for a specific feature?**  
-A: Yes! Provide explicit tech stack requirements in `/speckit.plan` input.
+**问：我可以为特定功能覆盖项目上下文吗？**
+答：可以！在 `/speckit.plan` 输入中提供显式技术栈要求。
 
-**Q: What if my project uses multiple languages?**  
-A: Document all languages in the context file, and specify which to use in individual plans.
+**问：如果我的项目使用多种语言怎么办？**
+答：在上下文文件中记录所有语言，并在单独的计划中指定使用哪种语言。
 
-**Q: Should I commit project-context.md to git?**  
-A: Yes! It's part of your project's specification and should be version controlled.
+**问：我应该将 project-context.md 提交到 git 吗？**
+答：应该！它是项目规范的一部分，应该进行版本控制。
 
-**Q: How is this different from constitution.md?**  
-A: Constitution defines **principles and rules**. Project context defines **technical implementation details**.
+**问：这与 constitution.md 有何不同？**
+答：宪法定义**原则和规则**。项目上下文定义**技术实施细节**。
 
-## See Also
+## 另请参阅
 
-- [Quick Start Guide](./quickstart.md)
-- [Constitution Command](../templates/commands/constitution.md)
-- [Plan Command](../templates/commands/plan.md)
-- [Project Context Template](../templates/project-context-template.md)
-
+- [快速入门指南](./quickstart.md)
+- [宪法命令](../templates/commands/constitution.md)
+- [计划命令](../templates/commands/plan.md)
+- [项目上下文模板](../templates/project-context-template.md)

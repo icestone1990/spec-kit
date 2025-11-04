@@ -1,141 +1,131 @@
 ---
-description: Create or update the project context file that stores existing project information for consistent context across all Spec Kit operations.
+description: 创建或更新项目上下文文件，该文件存储现有项目信息以便在所有 Spec Kit 操作中提供一致的上下文。
 scripts:
   sh: scripts/bash/init-project-context.sh --json
   ps: scripts/powershell/init-project-context.ps1 -Json
 ---
 
-## User Input
+## 用户输入
 
 ```text
 $ARGUMENTS
 ```
 
-You **MUST** consider the user input before proceeding (if not empty).
+您**必须**在继续之前考虑用户输入 (如果不为空)。
 
-## Outline
+## 大纲
 
-The `/speckit.context` command helps you create or update the project context file at `/memory/project-context.md`. This file stores existing project information that will be automatically used by other commands (especially `/speckit.plan`) to provide consistent technical context.
+`/speckit.context` 命令帮助您在 `/memory/project-context.md` 创建或更新项目上下文文件。此文件存储现有项目信息，其他命令 (特别是 `/speckit.plan`) 将自动使用这些信息来提供一致的技术上下文。
 
-### Purpose
+### 目的
 
-The project context file serves as the single source of truth for:
-- Current technology stack (language, framework, database)
-- Development environment setup
-- Common build and test commands
-- Code style and testing guidelines
-- Repository etiquette and conventions
-- Known issues and workarounds
-- Architecture decisions
+项目上下文文件用作以下方面的单一事实来源：
+- 当前技术栈 (语言、框架、数据库)
+- 开发环境设置
+- 常见构建和测试命令
+- 代码风格和测试指南
+- 仓库规范和约定
+- 已知问题和解决方案
+- 架构决策
 
-### Execution Flow
+### 执行流程
 
-1. **Check for existing context**:
-   - Look for `/memory/project-context.md`
-   - If it exists, load it and prepare to update
-   - If user provided arguments, parse them for field updates
+1. **检查现有上下文**：
+   - 查找 `/memory/project-context.md`
+   - 如果存在，加载它并准备更新
+   - 如果用户提供了参数，解析它们以获取字段更新
 
-2. **Gather project information**:
-   
-   **Option A - User provided structured input** (e.g., "Python 3.11, FastAPI, PostgreSQL 15"):
-   - Parse the user input for key-value information
-   - Extract language/version, framework, database, etc.
-   - Use these values to populate the template
-   
-   **Option B - Interactive/Inferential mode** (no structured input):
-   - Analyze the repository for clues:
-     - Check `pyproject.toml`, `package.json`, `Cargo.toml`, etc. for language and dependencies
-     - Look at main application files for framework identification
-     - Check for database configuration files or environment variables
-   - Infer project type from structure (API, CLI, library, etc.)
-   - Ask clarifying questions only if critical information cannot be inferred
-   
-   **Option C - Update existing context**:
-   - If user provided update instructions (e.g., "add Redis as cache"), merge with existing
-   - Preserve all existing information unless explicitly updated
+2. **收集项目信息**：
 
-3. **Generate the context file**:
-   - Use the template at `/templates/project-context-template.md` as structure
-   - Fill in all discovered/provided information
-   - For sections that couldn't be filled, leave helpful TODO comments
-   - Add current date to "Last Updated" field
-   - Write to `/memory/project-context.md`
+   **选项 A - 用户提供的结构化输入** (例如，"Python 3.11, FastAPI, PostgreSQL 15")：
+   - 解析用户输入以获取键值信息
+   - 提取语言/版本、框架、数据库等
+   - 使用这些值填充模板
 
-4. **Verify and report**:
-   - Confirm the file was created/updated successfully
-   - Show a summary of what was captured:
-     - Technology stack
-     - Any TODOs that need manual completion
-     - Suggestion to review and customize optional sections
-   - Remind user this context will be automatically used in `/speckit.plan` and other commands
+   **选项 B - 交互式/推断模式** (无结构化输入)：
+   - 分析仓库以获取线索：
+     - 检查 `pyproject.toml`、`package.json`、`Cargo.toml` 等以获取语言和依赖关系
+     - 查看主要应用程序文件以进行框架识别
+     - 检查数据库配置文件或环境变量
+   - 从结构推断项目类型 (API、CLI、库等)
+   - 仅当无法推断关键信息时才询问澄清问题
 
-### Smart Detection Examples
+   **选项 C - 更新现有上下文**：
+   - 如果用户提供了更新说明 (例如，"添加 Redis 作为缓存")，与现有内容合并
+   - 保留所有现有信息，除非明确更新
 
-**Python Project**:
+3. **生成上下文文件**：
+   - 使用 `/templates/project-context-template.md` 处的模板作为结构
+   - 填写所有发现/提供的信息
+   - 对于无法填写的部分，留下有用的 TODO 注释
+   - 将当前日期添加到"上次更新"字段
+   - 写入 `/memory/project-context.md`
+
+4. **验证并报告**：
+   - 确认文件已成功创建/更新
+   - 显示捕获内容的摘要：
+     - 技术栈
+     - 需要手动完成的任何 TODO
+     - 审查和自定义可选部分的建议
+   - 提醒用户此上下文将在 `/speckit.plan` 和其他命令中自动使用
+
+### 智能检测示例
+
+**Python 项目**：
 ```bash
-# Detect from pyproject.toml
+# 从 pyproject.toml 检测
 requires-python = ">=3.11"
 dependencies = ["fastapi", "sqlalchemy", "psycopg2"]
-# → Language: Python 3.11, Framework: FastAPI, Database: PostgreSQL
+# → 语言: Python 3.11, 框架: FastAPI, 数据库: PostgreSQL
 ```
 
-**Node.js Project**:
+**Node.js 项目**：
 ```json
-// Detect from package.json
-"engines": { "node": ">=18" },
-"dependencies": { "express": "^4.18", "mongoose": "^7.0" }
-// → Language: Node.js 18, Framework: Express, Database: MongoDB
+// 从 package.json 检测
+{
+  "engines": { "node": ">=18.0.0" },
+  "dependencies": { "next": "^14.0.0", "prisma": "^5.0.0" }
+}
+// → 语言: Node.js 18+, 框架: Next.js, 数据库: Prisma
 ```
 
-**Rust Project**:
+**Rust 项目**：
 ```toml
-# Detect from Cargo.toml
+# 从 Cargo.toml 检测
 [package]
-rust-version = "1.75"
+name = "my-api"
+version = "0.1.0"
+edition = "2021"
+
 [dependencies]
-actix-web = "4.4"
-sqlx = { version = "0.7", features = ["postgres"] }
-# → Language: Rust 1.75, Framework: Actix-web, Database: PostgreSQL
+actix-web = "4.0"
+diesel = { version = "2.0", features = ["postgres"] }
+# → 语言: Rust 2021, 框架: Actix-web, 数据库: PostgreSQL via Diesel
 ```
 
-### Output Format
+### 上下文使用
 
-After successful execution, provide:
+项目上下文将自动被以下人员使用：
+- `/speckit.plan` - 用于技术栈默认值和架构决策
+- `/speckit.specify` - 用于项目特定的约束和要求
+- 其他需要项目背景信息的命令
 
-```
-✓ Project context created at: /memory/project-context.md
+### 最佳实践
 
-Summary:
-  Language:  Python 3.11
-  Framework: FastAPI
-  Database:  PostgreSQL 15
-  Type:      Web API
+1. **早期创建**: 在项目初始化期间设置上下文
+2. **保持更新**: 随着技术栈的发展更新上下文
+3. **具体**: 包含版本号和具体工具名称
+4. **完整**: 填写所有相关部分以获得最大收益
+5. **审查**: 定期审查和更新过时的信息
 
-Next steps:
-  1. Review the generated file and fill in any TODO sections
-  2. Add your team's specific conventions to optional sections
-  3. Update this file as your technology stack evolves
-  4. This context will now be automatically used in /speckit.plan
-```
+### 故障排除
 
-### Integration with Other Commands
+如果自动检测失败：
+- 提供明确的技术信息作为用户输入
+- 手动填写 TODO 部分
+- 检查配置文件是否存在且格式正确
+- 验证项目结构遵循标准约定
 
-Once project-context.md exists:
-- `/speckit.plan` will automatically load it for Technical Context
-- `/speckit.implement` will use it for code generation consistency
-- All agents will have consistent understanding of the project
+## 上下文
 
-### Best Practices
-
-1. **Create this FIRST** in your Spec Kit workflow (before `/speckit.specify`)
-2. **Keep it updated** when you adopt new technologies
-3. **Be specific** about versions (helps with compatibility decisions)
-4. **Document conventions** that are unique to your project
-5. **Include workarounds** for known issues to prevent agents from suggesting problematic approaches
-
-## Error Handling
-
-- If template is missing: Report error and suggest running spec-kit setup
-- If write fails: Check permissions on `.specify/memory/` directory
-- If inference fails: Fall back to asking user for key information
-
+{ARGS}

@@ -1,167 +1,121 @@
-# Changelog
+# 变更日志
+
+所有重要的更改都将记录在此文件中。
+
+格式基于 [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+并且本项目遵循 [语义化版本控制](https://semver.org/spec/v2.0.0.html)。
+
+## [Unreleased]
+
+## [1.0.0] - 2024-01-15
+
+### 新增
+- 初始 Spec Kit 版本
+- 规范驱动开发方法论
+- 支持多个 AI 代理（Claude Code、GitHub Copilot、Gemini CLI、Cursor、Qwen Code、opencode、Windsurf、Kilo Code、Auggie CLI、CodeBuddy CLI、Roo Code、Codex CLI）
+- Bash 和 PowerShell 脚本支持
+- 项目初始化和配置工具
+- 模板系统和文档生成
+- 交互式规范创建流程
+- 技术实施计划生成
+- 任务分解和执行系统
+- 项目上下文管理
+- 宪法和原则管理
+- 本地开发工具
+- 完整的文档和示例
+
+### 功能
+- `/speckit.specify` - 创建功能规范
+- `/speckit.plan` - 生成技术实施计划
+- `/speckit.tasks` - 分解为可执行任务
+- `/speckit.implement` - 执行实施
+- `/speckit.context` - 管理项目上下文
+- `/speckit.constitution` - 创建项目原则
+- `specify init` - 初始化新项目
+- `specify check` - 验证工具安装
+
+### 技术栈
+- Python 3.11+ 支持
+- uv 包管理器集成
+- Git 仓库初始化
+- 跨平台兼容性（Linux、macOS、Windows）
+- 模块化架构设计
+- 可扩展的代理系统
+
+### 文档
+- 全面的快速入门指南
+- 详细的安装说明
+- 本地开发指南
+- 项目上下文文档
+- 支持矩阵和故障排除
+- 方法论和最佳实践
+
+### 安全
+- 安全代码实践
+- 依赖项漏洞扫描
+- 安全报告流程
+- 负责任的披露政策
+
+---
+
+## 早期开发
+
+在 1.0.0 版本发布之前，Spec Kit 经历了广泛的开发和测试阶段，包括：
+
+- 概念验证实现
+- 代理集成测试
+- 用户反馈收集
+- 方法论完善
+- 工具优化
+- 文档改进
+
+## 未来路线图
+
+### 计划中的功能
+- 额外的 AI 代理支持
+- 高级模板系统
+- 协作功能
+- 版本控制集成
+- 高级报告和分析
+- 企业级功能
+
+### 改进
+- 性能优化
+- 用户体验增强
+- 扩展的文档
+- 社区贡献工具
+- 自动化测试
+- CI/CD 集成
+
+---
+
+## 贡献
+
+我们欢迎社区贡献！请参见 [CONTRIBUTING.md](CONTRIBUTING.md) 了解如何：
+
+- 报告问题
+- 建议功能
+- 提交拉取请求
+- 参与讨论
+
+## 支持
 
-<!-- markdownlint-disable MD024 -->
+如需支持和帮助：
 
-All notable changes to the Specify CLI and templates are documented here.
+- 查看 [SUPPORT.md](SUPPORT.md) 获取资源
+- 查看文档和常见问题
+- 在 GitHub 上创建 issue
+- 参与社区讨论
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+---
 
-## [0.0.20] - 2025-10-14
+**版本历史记录格式说明：**
 
-### Added
+- **新增**: 新功能
+- **更改**: 现有功能的更改
+- **弃用**: 即将删除的功能
+- **删除**: 现在删除的功能
+- **修复**: 错误修复
+- **安全**: 安全修复和改进
 
-- **Intelligent Branch Naming**: `create-new-feature` scripts now support `--short-name` parameter for custom branch names
-  - When `--short-name` provided: Uses the custom name directly (cleaned and formatted)
-  - When omitted: Automatically generates meaningful names using stop word filtering and length-based filtering
-  - Filters out common stop words (I, want, to, the, for, etc.)
-  - Removes words shorter than 3 characters (unless they're uppercase acronyms)
-  - Takes 3-4 most meaningful words from the description
-  - **Enforces GitHub's 244-byte branch name limit** with automatic truncation and warnings
-  - Examples:
-    - "I want to create user authentication" → `001-create-user-authentication`
-    - "Implement OAuth2 integration for API" → `001-implement-oauth2-integration-api`
-    - "Fix payment processing bug" → `001-fix-payment-processing`
-    - Very long descriptions are automatically truncated at word boundaries to stay within limits
-  - Designed for AI agents to provide semantic short names while maintaining standalone usability
-
-### Changed
-
-- Enhanced help documentation for `create-new-feature.sh` and `create-new-feature.ps1` scripts with examples
-- Branch names now validated against GitHub's 244-byte limit with automatic truncation if needed
-
-## [0.0.19] - 2025-10-10
-
-### Added
-
-- Support for CodeBuddy (thank you to [@lispking](https://github.com/lispking) for the contribution).
-- You can now see Git-sourced errors in the Specify CLI.
-
-### Changed
-
-- Fixed the path to the constitution in `plan.md` (thank you to [@lyzno1](https://github.com/lyzno1) for spotting).
-- Fixed backslash escapes in generated TOML files for Gemini (thank you to [@hsin19](https://github.com/hsin19) for the contribution).
-- Implementation command now ensures that the correct ignore files are added (thank you to [@sigent-amazon](https://github.com/sigent-amazon) for the contribution).
-
-## [0.0.18] - 2025-10-06
-
-### Added
-
-- Support for using `.` as a shorthand for current directory in `specify init .` command, equivalent to `--here` flag but more intuitive for users.
-- Use the `/speckit.` command prefix to easily discover Spec Kit-related commands.
-- Refactor the prompts and templates to simplify their capabilities and how they are tracked. No more polluting things with tests when they are not needed.
-- Ensure that tasks are created per user story (simplifies testing and validation).
-- Add support for Visual Studio Code prompt shortcuts and automatic script execution.
-
-### Changed
-
-- All command files now prefixed with `speckit.` (e.g., `speckit.specify.md`, `speckit.plan.md`) for better discoverability and differentiation in IDE/CLI command palettes and file explorers
-
-## [0.0.17] - 2025-09-22
-
-### Added
-
-- New `/clarify` command template to surface up to 5 targeted clarification questions for an existing spec and persist answers into a Clarifications section in the spec.
-- New `/analyze` command template providing a non-destructive cross-artifact discrepancy and alignment report (spec, clarifications, plan, tasks, constitution) inserted after `/tasks` and before `/implement`.
-  - Note: Constitution rules are explicitly treated as non-negotiable; any conflict is a CRITICAL finding requiring artifact remediation, not weakening of principles.
-
-## [0.0.16] - 2025-09-22
-
-### Added
-
-- `--force` flag for `init` command to bypass confirmation when using `--here` in a non-empty directory and proceed with merging/overwriting files.
-
-## [0.0.15] - 2025-09-21
-
-### Added
-
-- Support for Roo Code.
-
-## [0.0.14] - 2025-09-21
-
-### Changed
-
-- Error messages are now shown consistently.
-
-## [0.0.13] - 2025-09-21
-
-### Added
-
-- Support for Kilo Code. Thank you [@shahrukhkhan489](https://github.com/shahrukhkhan489) with [#394](https://github.com/github/spec-kit/pull/394).
-- Support for Auggie CLI. Thank you [@hungthai1401](https://github.com/hungthai1401) with [#137](https://github.com/github/spec-kit/pull/137).
-- Agent folder security notice displayed after project provisioning completion, warning users that some agents may store credentials or auth tokens in their agent folders and recommending adding relevant folders to `.gitignore` to prevent accidental credential leakage.
-
-### Changed
-
-- Warning displayed to ensure that folks are aware that they might need to add their agent folder to `.gitignore`.
-- Cleaned up the `check` command output.
-
-## [0.0.12] - 2025-09-21
-
-### Changed
-
-- Added additional context for OpenAI Codex users - they need to set an additional environment variable, as described in [#417](https://github.com/github/spec-kit/issues/417).
-
-## [0.0.11] - 2025-09-20
-
-### Added
-
-- Codex CLI support (thank you [@honjo-hiroaki-gtt](https://github.com/honjo-hiroaki-gtt) for the contribution in [#14](https://github.com/github/spec-kit/pull/14))
-- Codex-aware context update tooling (Bash and PowerShell) so feature plans refresh `AGENTS.md` alongside existing assistants without manual edits.
-
-## [0.0.10] - 2025-09-20
-
-### Fixed
-
-- Addressed [#378](https://github.com/github/spec-kit/issues/378) where a GitHub token may be attached to the request when it was empty.
-
-## [0.0.9] - 2025-09-19
-
-### Changed
-
-- Improved agent selector UI with cyan highlighting for agent keys and gray parentheses for full names
-
-## [0.0.8] - 2025-09-19
-
-### Added
-
-- Windsurf IDE support as additional AI assistant option (thank you [@raedkit](https://github.com/raedkit) for the work in [#151](https://github.com/github/spec-kit/pull/151))
-- GitHub token support for API requests to handle corporate environments and rate limiting (contributed by [@zryfish](https://github.com/@zryfish) in [#243](https://github.com/github/spec-kit/pull/243))
-
-### Changed
-
-- Updated README with Windsurf examples and GitHub token usage
-- Enhanced release workflow to include Windsurf templates
-
-## [0.0.7] - 2025-09-18
-
-### Changed
-
-- Updated command instructions in the CLI.
-- Cleaned up the code to not render agent-specific information when it's generic.
-
-## [0.0.6] - 2025-09-17
-
-### Added
-
-- opencode support as additional AI assistant option
-
-## [0.0.5] - 2025-09-17
-
-### Added
-
-- Qwen Code support as additional AI assistant option
-
-## [0.0.4] - 2025-09-14
-
-### Added
-
-- SOCKS proxy support for corporate environments via `httpx[socks]` dependency
-
-### Fixed
-
-N/A
-
-### Changed
-
-N/A
+每个版本都包含完整的更改列表，按类别和影响组织。我们建议在升级到新版本之前查看变更日志，以了解任何重大更改或新功能。

@@ -1,54 +1,54 @@
-# Project Context
+# 项目上下文
 
-> **Purpose**: This file stores existing project information to provide consistent context for all Spec Kit operations. Create this file once during project initialization, and update it as your technology stack evolves.
-
----
-
-## Current Technology Stack
-
-**Language/Version**: <!-- e.g., Python 3.11, TypeScript 5.x, Rust 1.75 -->
-
-**Primary Framework**: <!-- e.g., FastAPI, Next.js, Actix-web -->
-
-**Database**: <!-- e.g., PostgreSQL 15, MongoDB 6.0, SQLite, N/A -->
-
-**Project Type**: <!-- e.g., Web API, CLI tool, Microservice, Desktop app -->
-
-**Primary Dependencies**: <!-- e.g., SQLAlchemy, Prisma, Diesel -->
+> **目的**: 此文件存储现有项目信息，为所有 Spec Kit 操作提供一致的上下文。在项目初始化期间创建此文件一次，并在技术栈发展时更新它。
 
 ---
 
-## Development Environment
+## 当前技术栈
 
-### Build Commands
+**语言/版本**: <!-- 例如: Python 3.11, TypeScript 5.x, Rust 1.75 -->
 
-<!-- Example:
-- Build: `cargo build --release`
-- Test: `cargo test`
-- Lint: `cargo clippy`
+**主要框架**: <!-- 例如: FastAPI, Next.js, Actix-web -->
+
+**数据库**: <!-- 例如: PostgreSQL 15, MongoDB 6.0, SQLite, N/A -->
+
+**项目类型**: <!-- 例如: Web API, CLI 工具, 微服务, 桌面应用 -->
+
+**主要依赖项**: <!-- 例如: SQLAlchemy, Prisma, Diesel -->
+
+---
+
+## 开发环境
+
+### 构建命令
+
+<!-- 示例:
+- 构建: `cargo build --release`
+- 测试: `cargo test`
+- 检查: `cargo clippy`
 -->
 
-### Environment Setup
+### 环境设置
 
-<!-- Example:
-- Use `pyenv` to manage Python versions
-- Run `uv sync` to install dependencies
-- Set `DATABASE_URL` environment variable before running tests
+<!-- 示例:
+- 使用 `pyenv` 管理 Python 版本
+- 运行 `uv sync` 安装依赖项
+- 在运行测试前设置 `DATABASE_URL` 环境变量
 -->
 
-### Common Commands
+### 常用命令
 
-<!-- Example:
-- Start dev server: `uvicorn app.main:app --reload`
-- Run migrations: `alembic upgrade head`
-- Format code: `ruff format .`
+<!-- 示例:
+- 启动开发服务器: `uvicorn app.main:app --reload`
+- 运行迁移: `alembic upgrade head`
+- 格式化代码: `ruff format .`
 -->
 
 ---
 
-## Project Structure
+## 项目结构
 
-<!-- Example:
+<!-- 示例:
 ```
 src/
   app/
@@ -62,61 +62,60 @@ docs/
 
 ---
 
-## Code Style Guidelines
+## 代码风格指南
 
-<!-- Example:
-- Follow PEP 8 for Python code
-- Use type hints for all function signatures
-- Maximum line length: 100 characters
-- Use descriptive variable names (no single-letter vars except loop counters)
+<!-- 示例:
+- Python 代码遵循 PEP 8
+- 所有函数签名使用类型提示
+- 最大行长: 100 个字符
+- 使用描述性变量名 (循环计数器除外，不要使用单字母变量)
 -->
 
 ---
 
-## Testing Guidelines
+## 测试指南
 
-<!-- Example:
-- All new features must have unit tests
-- Integration tests for API endpoints
-- Minimum coverage: 80%
-- Test files should mirror source structure
+<!-- 示例:
+- 所有新功能必须有单元测试
+- API 端点的集成测试
+- 最低覆盖率: 80%
+- 测试文件应镜像源结构
 -->
 
 ---
 
-## Repository Etiquette
+## 仓库规范
 
-<!-- Example:
-- Branch naming: `feature/description`, `fix/description`, `chore/description`
-- Commit messages: Use conventional commits format
-- Always rebase before merge
-- Squash commits for cleaner history
+<!-- 示例:
+- 分支命名: `feature/description`, `fix/description`, `chore/description`
+- 提交消息: 使用常规提交格式
+- 合并前始终变基
+- 为更清洁的历史记录压缩提交
 -->
 
 ---
 
-## Known Issues & Workarounds
+## 已知问题与解决方案
 
-<!-- Example:
-- SQLite doesn't support ALTER COLUMN - use migrations carefully
-- asyncpg requires uvloop on Linux for optimal performance
-- Mock AWS services with localstack in tests
+<!-- 示例:
+- SQLite 不支持 ALTER COLUMN - 小心使用迁移
+- asyncpg 需要 Linux 上的 uvloop 以获得最佳性能
+- 在测试中使用 localstack 模拟 AWS 服务
 -->
 
 ---
 
-## Architecture Decisions
+## 架构决策
 
-<!-- Example:
-- Use repository pattern for data access
-- Keep business logic in service layer
-- Controllers should only handle HTTP concerns
-- Dependency injection via FastAPI's Depends()
+<!-- 示例:
+- 数据访问使用仓库模式
+- 将业务逻辑保留在服务层
+- 控制器应仅处理 HTTP 关注点
+- 通过 FastAPI 的 Depends() 进行依赖注入
 -->
 
 ---
 
-## Important Notes
+## 重要说明
 
-<!-- Any other context that AI agents should know about this project -->
-
+<!-- AI 代理应了解的有关此项目的任何其他上下文 -->

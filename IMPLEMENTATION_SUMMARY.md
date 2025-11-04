@@ -1,216 +1,215 @@
-# Implementation Summary: /speckit.context Command
+# 实施摘要：/speckit.context 命令
 
-## What Was Implemented
+## 实施内容
 
-A new `/speckit.context` command that creates and manages a project context file to store existing project information and provide consistent technical context across all Spec Kit operations.
+新的 `/speckit.context` 命令，用于创建和管理项目上下文文件，存储现有项目信息并为所有 Spec Kit 操作提供一致的技术上下文。
 
-## Changes Made
+## 所做的更改
 
-### 1. New Command Template
-**File**: `templates/commands/context.md`
-- Complete command guide for AI agents
-- Smart detection logic for inferring tech stack from project files
-- Support for creating, updating, and managing project context
-- Integration instructions for other commands
+### 1. 新命令模板
+**文件**：`templates/commands/context.md`
+- AI 代理的完整命令指南
+- 从项目文件推断技术栈的智能检测逻辑
+- 支持创建、更新和管理项目上下文
+- 与其他命令的集成说明
 
-### 2. Updated Scripts
+### 2. 更新的脚本
 
-#### Bash Script: `scripts/bash/init-project-context.sh`
-- Added `--json` flag support for AI agent consumption
-- Added `--help` flag for usage information
-- Conditional display logic (JSON vs human-readable output)
-- Skip interactive prompts in JSON mode
-- Return existing file status when file already exists
+#### Bash 脚本：`scripts/bash/init-project-context.sh`
+- 添加了对 AI 代理消费的 `--json` 标志支持
+- 添加了用于使用信息的 `--help` 标志
+- 条件显示逻辑（JSON 与人工可读输出）
+- 在 JSON 模式下跳过交互式提示
+- 当文件已存在时返回现有文件状态
 
-#### PowerShell Script: `scripts/powershell/init-project-context.ps1`
-- Added `-Json` parameter for AI agent consumption
-- Conditional display logic (JSON vs human-readable output)
-- Skip interactive prompts in JSON mode
-- Return existing file status when file already exists
+#### PowerShell 脚本：`scripts/powershell/init-project-context.ps1`
+- 添加了对 AI 代理消费的 `-Json` 参数
+- 条件显示逻辑（JSON 与人工可读输出）
+- 在 JSON 模式下跳过交互式提示
+- 当文件已存在时返回现有文件状态
 
-### 3. Updated Plan Setup Scripts
+### 3. 更新的计划设置脚本
 
-#### Bash: `scripts/bash/setup-plan.sh`
-- Added `PROJECT_CONTEXT` path to JSON output
-- Added `HAS_PROJECT_CONTEXT` boolean flag
-- Checks for existence of project-context.md
+#### Bash：`scripts/bash/setup-plan.sh`
+- 将 `PROJECT_CONTEXT` 路径添加到 JSON 输出
+- 添加了 `HAS_PROJECT_CONTEXT` 布尔标志
+- 检查 project-context.md 是否存在
 
-#### PowerShell: `scripts/powershell/setup-plan.ps1`
-- Added `PROJECT_CONTEXT` path to JSON output
-- Added `HAS_PROJECT_CONTEXT` boolean flag
-- Checks for existence of project-context.md
+#### PowerShell：`scripts/powershell/setup-plan.ps1`
+- 将 `PROJECT_CONTEXT` 路径添加到 JSON 输出
+- 添加了 `HAS_PROJECT_CONTEXT` 布尔标志
+- 检查 project-context.md 是否存在
 
-### 4. Updated Plan Command Template
-**File**: `templates/commands/plan.md`
-- Modified Outline section to parse PROJECT_CONTEXT and HAS_PROJECT_CONTEXT
-- Added step to read project-context.md when it exists
-- Updated workflow to use project context as defaults for Technical Context
-- Added note that user input can override project context defaults
+### 4. 更新的计划命令模板
+**文件**：`templates/commands/plan.md`
+- 修改大纲部分以解析 PROJECT_CONTEXT 和 HAS_PROJECT_CONTEXT
+- 添加了在存在时读取 project-context.md 的步骤
+- 更新了工作流程以使用项目上下文作为技术上下文的默认值
+- 添加了用户输入可以覆盖项目上下文默认值的说明
 
-### 5. Documentation Updates
+### 5. 文档更新
 
 #### README.md
-- Added `/speckit.context` as optional first step in Getting Started
-- Positioned before `/speckit.constitution`
-- Explained benefits of using project context
+- 在入门指南中添加了 `/speckit.context` 作为可选的第一步
+- 定位在 `/speckit.constitution` 之前
+- 解释了使用项目上下文的好处
 
 #### docs/quickstart.md
-- Added `/speckit.context` to the 4-Step Process
-- Explained that it creates `/memory/project-context.md`
-- Noted automatic usage in subsequent commands
+- 将 `/speckit.context` 添加到 4 步流程中
+- 解释了它创建 `/memory/project-context.md`
+- 注明了在后续命令中的自动使用
 
-#### docs/project-context.md (NEW)
-- Comprehensive documentation of the feature
-- Usage examples
-- Integration details
-- Best practices
-- Troubleshooting guide
-- FAQ section
+#### docs/project-context.md（新文件）
+- 该功能的综合文档
+- 使用示例
+- 集成详细信息
+- 最佳实践
+- 故障排除指南
+- 常见问题部分
 
-## How It Works
+## 工作原理
 
-### Workflow Integration
+### 工作流程集成
 
 ```
-User's Project
+用户的项目
 └── .specify/
     ├── memory/
-    │   ├── constitution.md           # Project principles
-    │   └── project-context.md        # Tech stack & conventions (NEW)
+    │   ├── constitution.md           # 项目原则
+    │   └── project-context.md        # 技术栈和约定（新文件）
     ├── templates/
     │   └── project-context-template.md
     └── specs/
         └── 001-feature/
             ├── spec.md
-            └── plan.md               # Auto-uses project-context.md
+            └── plan.md               # 自动使用 project-context.md
 ```
 
-### Command Flow
+### 命令流程
 
-1. **User runs**: `/speckit.context`
-2. **AI agent executes**: `scripts/bash/init-project-context.sh --json`
-3. **Script creates**: `.specify/memory/project-context.md`
-4. **Script returns**: JSON with paths and status
-5. **AI agent**: Infers tech stack from project files and populates context
+1. **用户运行**：`/speckit.context`
+2. **AI 代理执行**：`scripts/bash/init-project-context.sh --json`
+3. **脚本创建**：`.specify/memory/project-context.md`
+4. **脚本返回**：包含路径和状态的 JSON
+5. **AI 代理**：从项目文件推断技术栈并填充上下文
 
-### Plan Integration
+### 计划集成
 
-1. **User runs**: `/speckit.plan`
-2. **AI agent executes**: `scripts/bash/setup-plan.sh --json`
-3. **Script returns**: JSON including `HAS_PROJECT_CONTEXT: true`
-4. **AI agent reads**: Both `project-context.md` and `constitution.md`
-5. **AI agent uses**: Context as defaults when filling Technical Context section
+1. **用户运行**：`/speckit.plan`
+2. **AI 代理执行**：`scripts/bash/setup-plan.sh --json`
+3. **脚本返回**：包含 `HAS_PROJECT_CONTEXT: true` 的 JSON
+4. **AI 代理读取**：`project-context.md` 和 `constitution.md`
+5. **AI 代理使用**：在填充技术上下文部分时上下文作为默认值
 
-## Benefits
+## 好处
 
-### For Users
-✅ **One-time setup** - Define tech stack once, use everywhere  
-✅ **No repetition** - Stop re-entering the same information  
-✅ **Consistency** - All features use the same tech stack automatically  
-✅ **Flexibility** - Can still override for specific features  
+### 对于用户
+✅ **一次性设置** - 定义技术栈一次，随处使用
+✅ **无需重复** - 停止重复输入相同信息
+✅ **一致性** - 所有功能自动使用相同的技术栈
+✅ **灵活性** - 仍然可以为特定功能覆盖
 
-### For AI Agents
-✅ **Better context** - Understanding of project conventions  
-✅ **Smarter defaults** - Pre-populated technical context  
-✅ **Consistent output** - Aligned with existing architecture  
-✅ **Known issues** - Avoid suggesting problematic approaches  
+### 对于 AI 代理
+✅ **更好的上下文** - 了解项目约定
+✅ **更智能的默认值** - 预填充的技术上下文
+✅ **一致的输出** - 与现有架构保持一致
+✅ **已知问题** - 避免建议有问题的方法
 
-## Usage Example
+## 使用示例
 
-### Before (Without Project Context)
+### 之前（没有项目上下文）
 ```bash
-/speckit.plan Use Python 3.11, FastAPI, PostgreSQL 15, SQLAlchemy, and add email notifications with Celery
+/speckit.plan 使用 Python 3.11、FastAPI、PostgreSQL 15、SQLAlchemy，并添加带有 Celery 的电子邮件通知
 ```
 
-### After (With Project Context)
+### 之后（有项目上下文）
 ```bash
-# One-time setup
+# 一次性设置
 /speckit.context
-# AI detects: Python 3.11, FastAPI, PostgreSQL 15, SQLAlchemy
+# AI 检测：Python 3.11、FastAPI、PostgreSQL 15、SQLAlchemy
 
-# For each feature
-/speckit.plan Add email notifications with Celery
-# AI automatically uses: Python 3.11, FastAPI, PostgreSQL 15, SQLAlchemy
+# 对于每个功能
+/speckit.plan 添加带有 Celery 的电子邮件通知
+# AI 自动使用：Python 3.11、FastAPI、PostgreSQL 15、SQLAlchemy
 ```
 
-## Testing
+## 测试
 
-The implementation has been validated:
-- ✅ No syntax errors in scripts
-- ✅ No syntax errors in templates
-- ✅ JSON output format correct
-- ✅ File paths properly configured
-- ✅ Integration points updated
+实施已经过验证：
+- ✅ 脚本中没有语法错误
+- ✅ 模板中没有语法错误
+- ✅ JSON 输出格式正确
+- ✅ 文件路径正确配置
+- ✅ 集成点已更新
 
-### Manual Testing Steps
+### 手动测试步骤
 
-To test in an actual project:
+要在实际项目中测试：
 
 ```bash
-# 1. Initialize a test project
+# 1. 初始化测试项目
 specify init test-project
 cd test-project
 
-# 2. Create project context
+# 2. 创建项目上下文
 /speckit.context
 
-# 3. Verify file created
+# 3. 验证文件创建
 cat .specify/memory/project-context.md
 
-# 4. Create a feature
-/speckit.specify Add user login
+# 4. 创建功能
+/speckit.specify 添加用户登录
 
-# 5. Verify plan uses context
+# 5. 验证计划使用上下文
 /speckit.plan
-# Check that Technical Context is pre-filled from project-context.md
+# 检查技术上下文是否从 project-context.md 预填充
 ```
 
-## Files Modified
+## 修改的文件
 
-### New Files
-1. `templates/commands/context.md` - Command template
-2. `docs/project-context.md` - Feature documentation
+### 新文件
+1. `templates/commands/context.md` - 命令模板
+2. `docs/project-context.md` - 功能文档
 
-### Modified Files
-1. `scripts/bash/init-project-context.sh` - Added JSON mode
-2. `scripts/powershell/init-project-context.ps1` - Added JSON mode
-3. `scripts/bash/setup-plan.sh` - Added PROJECT_CONTEXT output
-4. `scripts/powershell/setup-plan.ps1` - Added PROJECT_CONTEXT output
-5. `templates/commands/plan.md` - Added context integration
-6. `README.md` - Added context command to workflow
-7. `docs/quickstart.md` - Added context command to workflow
+### 修改的文件
+1. `scripts/bash/init-project-context.sh` - 添加了 JSON 模式
+2. `scripts/powershell/init-project-context.ps1` - 添加了 JSON 模式
+3. `scripts/bash/setup-plan.sh` - 添加了 PROJECT_CONTEXT 输出
+4. `scripts/powershell/setup-plan.ps1` - 添加了 PROJECT_CONTEXT 输出
+5. `templates/commands/plan.md` - 添加了上下文集成
+6. `README.md` - 在工作流程中添加了上下文命令
+7. `docs/quickstart.md` - 在工作流程中添加了上下文命令
 
-## Backward Compatibility
+## 向后兼容性
 
-✅ **Fully backward compatible**
-- Existing workflows continue to work without project-context.md
-- `/speckit.plan` checks if context exists before using it
-- No breaking changes to existing commands
-- Optional feature that enhances but doesn't replace existing workflow
+✅ **完全向后兼容**
+- 没有 project-context.md 的情况下，现有工作流程继续工作
+- `/speckit.plan` 在使用前检查上下文是否存在
+- 对现有命令没有重大更改
+- 增强但不替换现有工作流程的可选功能
 
-## Next Steps
+## 后续步骤
 
-### For Users
-1. Update to latest spec-kit version
-2. Run `/speckit.context` in existing projects
-3. Review and customize the generated context
-4. Enjoy streamlined feature development
+### 对于用户
+1. 更新到最新的 spec-kit 版本
+2. 在现有项目中运行 `/speckit.context`
+3. 审查和自定义生成的上下文
+4. 享受简化的功能开发
 
-### For Maintainers
-1. Add to release notes
-2. Update changelog
-3. Consider adding to CI/CD tests
-4. Monitor user feedback
+### 对于维护者
+1. 添加到发布说明
+2. 更新变更日志
+3. 考虑添加到 CI/CD 测试
+4. 监控用户反馈
 
-## Success Metrics
+## 成功指标
 
-The feature will be successful if:
-- Users report less repetition in their workflow
-- Tech stack consistency improves across features
-- Adoption rate of `/speckit.context` is high
-- Positive feedback on time saved
+如果满足以下条件，该功能将取得成功：
+- 用户报告工作流程中重复减少
+- 跨功能的技术栈一致性提高
+- `/speckit.context` 的采用率很高
+- 关于节省时间的积极反馈
 
-## Conclusion
+## 结论
 
-The `/speckit.context` command fills a critical gap in the Spec Kit workflow by providing a centralized place for project-level technical context. It eliminates repetition, ensures consistency, and gives AI agents better understanding of the project, all while maintaining backward compatibility and flexibility.
-
+`/speckit.context` 命令通过为项目级技术上下文提供集中位置，填补了 Spec Kit 工作流程中的关键空白。它消除了重复，确保了一致性，并让 AI 代理更好地理解项目，同时保持向后兼容性和灵活性。

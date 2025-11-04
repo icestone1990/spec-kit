@@ -1,96 +1,95 @@
-# Technical Exploration: [FEATURE_NAME]
+# 技术探索: [FEATURE_NAME]
 
-**Created**: [DATE]
-**Feature Specification**: [Link to spec.md]
+**创建**: [DATE]
+**功能规范**: [指向 spec.md 的链接]
 
-## Executive Summary
+## 执行摘要
 
-This document captures key technical architecture decisions made during the exploration phase. These decisions will guide the implementation planning process.
+本文档记录了探索阶段做出的关键技术架构决策。这些决策将指导实施规划过程。
 
-**Total Decisions**: [N]
-**Critical Path Items**: [List any decisions that block others]
+**总决策数**: [N]
+**关键路径项目**: [列出阻塞其他决策的任何决策]
 
-## Decision Summary
+## 决策摘要
 
-| # | Decision Point | Selected Option | Impact | Status |
+| # | 决策点 | 选定选项 | 影响 | 状态 |
 |---|----------------|-----------------|--------|--------|
-| 1 | [Category] | [Choice] | High/Medium/Low | Decided |
-| 2 | [Category] | [Choice] | High/Medium/Low | Decided |
+| 1 | [类别] | [选择] | 高/中/低 | 已决定 |
+| 2 | [类别] | [选择] | 高/中/低 | 已决定 |
 
 ---
 
-## Detailed Decisions
+## 详细决策
 
-### Decision 1: [Decision Point Title]
+### 决策 1: [决策点标题]
 
-**Category**: [Backend/Frontend/Database/Architecture/Deployment/Integration/Security/Testing]
-**Priority**: [High/Medium/Low]
-**Date Decided**: [YYYY-MM-DD]
+**类别**: [后端/前端/数据库/架构/部署/集成/安全/测试]
+**优先级**: [高/中/低]
+**决定日期**: [YYYY-MM-DD]
 
-#### Context
-[Why this decision needed to be made, what problem it solves, relevant spec requirements]
+#### 背景
+[为什么需要做出此决策，它解决了什么问题，相关规范需求]
 
-#### Options Considered
+#### 考虑的选项
 
-**Option A: [Name]**
-- **Description**: [What it is]
-- **Pros**: [Advantages]
-- **Cons**: [Disadvantages]
-- **Effort**: [Low/Medium/High]
+**选项 A: [名称]**
+- **描述**: [它是什么]
+- **优点**: [优势]
+- **缺点**: [劣势]
+- **工作量**: [低/中/高]
 
-**Option B: [Name]**
-- **Description**: [What it is]
-- **Pros**: [Advantages]
-- **Cons**: [Disadvantages]
-- **Effort**: [Low/Medium/High]
+**选项 B: [名称]**
+- **描述**: [它是什么]
+- **优点**: [优势]
+- **缺点**: [劣势]
+- **工作量**: [低/中/高]
 
-#### Selected Option
+#### 选定选项
 
-**Choice**: Option [X] - [Name]
+**选择**: 选项 [X] - [名称]
 
-**Rationale**: [Why this option was chosen - include user's reasoning if provided]
+**理由**: [为什么选择此选项 - 包括用户的推理]
 
-**Trade-offs Accepted**: [What we're giving up or risks we're accepting]
+**接受的权衡**: [我们放弃的内容或接受的风险]
 
-**Alternatives Rejected**: [Why other options weren't chosen]
+**拒绝的替代方案**: [为什么没有选择其他选项]
 
-#### Implementation Implications
+#### 实施影响
 
-- [Impact on architecture]
-- [Key dependencies this introduces]
-- [Required skills or learning curve]
-- [Integration points with other decisions]
-
----
-
-[Repeat for each decision...]
+- [对架构的影响]
+- [引入的关键依赖关系]
+- [所需技能或学习曲线]
+- [与其他决策的集成点]
 
 ---
 
-## Risk Assessment
+[对每个决策重复...]
 
-### Technical Risks
-- [Risk 1]: [Mitigation strategy]
-- [Risk 2]: [Mitigation strategy]
+---
 
-### Dependencies
-- [External dependency 1]: [Impact if unavailable]
-- [External dependency 2]: [Impact if unavailable]
+## 风险评估
 
-### Assumptions
-- [Assumption 1]: [Validation approach]
-- [Assumption 2]: [Validation approach]
+### 技术风险
+- [风险 1]: [缓解策略]
+- [风险 2]: [缓解策略]
 
-## Next Steps
+### 依赖关系
+- [外部依赖 1]: [如果不可用时的影响]
+- [外部依赖 2]: [如果不可用时的影响]
 
-1. Review this exploration document with stakeholders if needed
-2. Run `/speckit.plan` to create detailed implementation plan (this command will automatically load and incorporate these decisions as constraints)
-3. Validate decisions during Phase 0 research if any uncertainties remain
+### 假设
+- [假设 1]: [验证方法]
+- [假设 2]: [验证方法]
 
-## Metadata
+## 后续步骤
 
-- **Total Exploration Time**: [Approximate]
-- **Decisions Made**: [N]
-- **Deferred to Planning**: [List any decisions explicitly deferred]
-- **Blocked Items**: [Any decisions that need external input]
+1. 如果需要，与利益相关者一起审查此探索文档
+2. 运行 `/speckit.plan` 创建详细的实施计划 (此命令将自动加载并将这些决策作为约束条件纳入)
+3. 如果任何不确定性仍然存在，在阶段 0 研究期间验证决策
 
+## 元数据
+
+- **总探索时间**: [大约]
+- **做出的决策**: [N]
+- **推迟到规划**: [列出明确推迟的任何决策]
+- **阻塞项目**: [需要外部输入的任何决策]

@@ -1,38 +1,38 @@
-# Commit History: [FEATURE_BRANCH]
+# 提交历史: [FEATURE_BRANCH]
 
-Tracking commits related to specification **[FEATURE_BRANCH]**.
+跟踪与规范 **[FEATURE_BRANCH]** 相关的提交。
 
-This file is automatically maintained by `/speckit.commit` command and provides an audit trail connecting code commits to their corresponding specs.
+此文件由 `/speckit.commit` 命令自动维护，并提供将代码提交连接到其相应规范的审计跟踪。
 
-## Overview
+## 概述
 
-- **Feature Number**: [NNN]
-- **Spec Directory**: `specs/[NNN-feature-name]/`
-- **Start Date**: [DATE]
+- **功能编号**: [NNN]
+- **规范目录**: `specs/[NNN-feature-name]/`
+- **开始日期**: [DATE]
 
-## Purpose
+## 目的
 
-This document serves as:
-- **Audit Trail**: Maps each git commit to its specification
-- **Traceability**: Quick reference of what changes belong to which feature
-- **Documentation**: Records the implementation progress with commit messages
-- **Accountability**: Clear history of who changed what and when
+本文档用作：
+- **审计跟踪**: 将每个 git 提交映射到其规范
+- **可追溯性**: 快速参考哪些更改属于哪个功能
+- **文档**: 使用提交消息记录实施进度
+- **问责制**: 清楚地记录谁更改了什么以及何时更改
 
-## Commits
+## 提交
 
 ---
 
-### Example Commit Record
+### 示例提交记录
 
 ```
-## Commit: a1b2c3d
+## 提交: a1b2c3d
 
-**Full Hash**: `a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1`  
-**Date**: 2025-11-03T14:30:45+0000  
-**Message**: Add user authentication endpoints  
-**Files Changed**: 5
+**完整哈希**: `a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1`
+**日期**: 2025-11-03T14:30:45+0000
+**消息**: 添加用户认证端点
+**更改文件**: 5
 
-**Changed Files**:
+**更改的文件**:
 - src/api/auth.py
 - src/models/user.py
 - tests/test_auth.py
@@ -42,19 +42,18 @@ This document serves as:
 
 ---
 
-## Regeneration
+## 重新生成
 
-Do **NOT** manually edit this file. It is automatically generated and updated by:
+**不要**手动编辑此文件。它由以下命令自动生成和更新：
 
 ```bash
-/speckit.commit "Your commit message"
+/speckit.commit "您的提交消息"
 ```
 
-Each run appends a new commit record below existing entries.
+每次运行都会在现有条目下方附加新的提交记录。
 
-## Related Documents
+## 相关文档
 
-- **Specification**: `specs/[NNN-feature-name]/spec.md`
-- **Implementation Plan**: `specs/[NNN-feature-name]/plan.md`
-- **Task List**: `specs/[NNN-feature-name]/tasks.md`
-
+- **规范**: `specs/[NNN-feature-name]/spec.md`
+- **实施计划**: `specs/[NNN-feature-name]/plan.md`
+- **任务列表**: `specs/[NNN-feature-name]/tasks.md`

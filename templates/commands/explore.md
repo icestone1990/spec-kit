@@ -1,266 +1,269 @@
 ---
-description: Explore technical architecture options through interactive discussion before creating the implementation plan.
+description: 在创建实施计划之前通过交互式讨论探索技术架构选项。
 scripts:
   sh: scripts/bash/check-prerequisites.sh --json --paths-only
   ps: scripts/powershell/check-prerequisites.ps1 -Json -PathsOnly
 ---
 
-## User Input
+## 用户输入
 
 ```text
 $ARGUMENTS
 ```
 
-You **MUST** consider the user input before proceeding (if not empty).
+您**必须**在继续之前考虑用户输入 (如果不为空)。
 
-## Outline
+## 大纲
 
-Goal: Facilitate structured exploration of technical architecture decisions through interactive discussion, documenting choices and rationales to guide implementation planning.
+目标: 通过交互式讨论促进技术架构决策的结构化探索，记录选择和理由以指导实施规划。
 
-Note: This exploration workflow is optional and designed to run AFTER `/speckit.specify` (and optionally `/speckit.clarify`) but BEFORE `/speckit.plan`. It helps teams make informed technical decisions early in the process.
+注意: 此探索工作流是可选的，旨在在 `/speckit.specify` (以及可选的 `/speckit.clarify`) 之后但在 `/speckit.plan` 之前运行。它帮助团队在此过程中尽早做出明智的技术决策。
 
-Execution steps:
+执行步骤：
 
-1. **Setup**: Run `{SCRIPT}` from repo root **once** (combined `--json --paths-only` mode / `-Json -PathsOnly`). Parse minimal JSON payload fields:
+1. **设置**: 从仓库根目录**一次性**运行 `{SCRIPT}` (组合 `--json --paths-only` 模式 / `-Json -PathsOnly`)。解析最小 JSON 有效负载字段：
    - `FEATURE_DIR`
    - `FEATURE_SPEC`
-   - If JSON parsing fails, abort and instruct user to re-run `/speckit.specify` or verify feature branch environment.
-   - For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot' (or double-quote if possible: "I'm Groot").
+   - 如果 JSON 解析失败，中止并指示用户重新运行 `/speckit.specify` 或验证功能分支环境。
+   - 对于参数中的单引号，如 "I'm Groot"，使用转义语法: 例如 'I'\''m Groot' (或尽可能使用双引号: "I'm Groot")。
 
-2. **Load feature context**: Read the specification file at FEATURE_SPEC to deeply understand:
-   - Functional requirements and user goals
-   - Non-functional requirements (performance, scalability, security)
-   - Constraints and dependencies
-   - Existing technical context (if any)
-   - Any clarifications already documented
+2. **加载功能上下文**: 读取 FEATURE_SPEC 处的规范文件以深入理解：
+   - 功能需求和用户目标
+   - 非功能需求 (性能、可扩展性、安全)
+   - 约束和依赖关系
+   - 现有技术上下文 (如果有)
+   - 已记录的任何澄清
 
-3. **Identify decision points**: Analyze the specification to extract key technical decisions that need to be made. Common categories include:
-   - **Backend framework/language**: Runtime, web framework, API design pattern
-   - **Frontend technology**: Framework/library, state management, UI component approach
-   - **Database selection**: Type (SQL/NoSQL), specific technology, schema approach
-   - **Architecture patterns**: Microservices vs monolith, event-driven, layering
-   - **Deployment strategy**: Cloud provider, containerization, CI/CD approach
-   - **Third-party integrations**: External services, SDKs, APIs
-   - **Security approach**: Authentication, authorization, data protection
-   - **Testing strategy**: Unit/integration/e2e frameworks and approaches
+3. **识别决策点**: 分析规范以提取需要做出的关键技术决策。常见类别包括：
+   - **后端框架/语言**: 运行时、Web 框架、API 设计模式
+   - **前端技术**: 框架/库、状态管理、UI 组件方法
+   - **数据库选择**: 类型 (SQL/NoSQL)、特定技术、模式方法
+   - **架构模式**: 微服务与单体、事件驱动、分层
+   - **部署策略**: 云提供商、容器化、CI/CD 方法
+   - **第三方集成**: 外部服务、SDK、API
+   - **安全方法**: 认证、授权、数据保护
+   - **测试策略**: 单元/集成/e2e 框架和方法
 
-   Generate (internally) a prioritized list of decision points based on:
-   - Impact on architecture and implementation
-   - Risk if decided incorrectly
-   - Dependencies on other decisions
-   - Explicit requirements from the spec
-   - Common pain points for this type of feature
+   基于以下因素生成 (内部) 优先决策点列表：
+   - 对架构和实施的影响
+   - 如果决策错误的风险
+   - 对其他决策的依赖关系
+   - 规范中的明确要求
+   - 此类功能的常见痛点
 
-   Select up to 5 most critical decision points that materially affect the implementation plan.
+   选择最多 5 个最影响实施计划的关键决策点。
 
-4. **Interactive exploration** (sequential decision-making):
-   
-   For each decision point (one at a time, maximum 5 total):
-   
-   a. **Present the decision context**:
-      - State the decision to be made clearly
-      - Explain why this decision matters for this feature
-      - Note any constraints from the specification
-   
-   b. **Analyze and present options**:
-      - Research 2-3 viable options that fit the project context
-      - For each option, provide:
-        * Brief description
-        * Key strengths/advantages
-        * Potential drawbacks/limitations
-        * Effort/complexity estimate (Low/Medium/High)
-        * Fit with the specification requirements
-      
-      - **Determine your recommended option** based on:
-        * Best practices for this type of feature
-        * Alignment with spec requirements
-        * Long-term maintainability
-        * Common industry patterns
-        * Risk mitigation
-      
-      - Present your recommendation prominently:
+4. **交互式探索** (顺序决策制定)：
+
+   对于每个决策点 (一次一个，最多总共 5 个)：
+
+   a. **呈现决策上下文**：
+      - 清楚陈述要做出的决策
+      - 解释此决策对此功能为何重要
+      - 注意规范中的任何约束
+
+   b. **分析并呈现选项**：
+      - 研究 2-3 个适合项目上下文的可行选项
+      - 对于每个选项，提供：
+        * 简要描述
+        * 主要优势/优点
+        * 潜在缺点/限制
+        * 工作量/复杂性估计 (低/中/高)
+        * 与规范要求的契合度
+
+      - **根据以下因素确定您的推荐选项**：
+        * 此类功能的最佳实践
+        * 与规范要求的一致性
+        * 长期可维护性
+        * 常见行业模式
+        * 风险缓解
+
+      - 突出显示您的推荐：
         ```
-        **Recommended:** Option [X] - <clear reasoning in 1-2 sentences>
+        **推荐:** 选项 [X] - <1-2 句话的明确推理>
         ```
-      
-      - Then display all options in a comparison table:
 
-      | Option | Description | Pros | Cons | Effort |
+      - 然后在比较表格中显示所有选项：
+
+      | 选项 | 描述 | 优点 | 缺点 | 工作量 |
       |--------|-------------|------|------|--------|
-      | A | <description> | <strengths> | <drawbacks> | <Low/Med/High> |
-      | B | <description> | <strengths> | <drawbacks> | <Low/Med/High> |
-      | C | <description> | <strengths> | <drawbacks> | <Low/Med/High> |
-      | Custom | Provide your own alternative | - | - | - |
+      | A | <描述> | <优势> | <缺点> | <低/中/高> |
+      | B | <描述> | <优势> | <缺点> | <低/中/高> |
+      | C | <描述> | <优势> | <缺点> | <低/中/高> |
+      | 自定义 | 提供您自己的替代方案 | - | - | - |
 
-   c. **Capture the decision**:
-      - Ask the user to choose an option: "You can reply with the option letter (e.g., 'A'), accept the recommendation by saying 'yes' or 'recommended', or provide your own custom choice."
-      - If user says "yes", "recommended", or "ok", use your recommended option
-      - If user provides a letter, use that option
-      - If user provides custom text, validate it's reasonable and document it
-      - Ask for optional additional rationale: "Would you like to add any specific reasoning for this choice? (or say 'continue' to proceed)"
-   
-   d. **Record the decision** in working memory:
-      - Decision point
-      - Selected option with full description
-      - User's rationale (if provided) or default reasoning
-      - Rejected alternatives
-      - Trade-offs acknowledged
-   
-   e. **Move to next decision point** until:
-      - All critical decisions (up to 5) are made, OR
-      - User signals completion ("done", "that's enough"), OR
-      - Remaining decisions can be deferred to planning phase
+   c. **捕获决策**：
+      - 要求用户选择一个选项: "您可以用选项字母回复 (例如，'A')，通过说 '是' 或 '推荐' 接受推荐，或提供您自己的自定义选择。"
+      - 如果用户说 "是"、"推荐" 或 "好的"，使用您推荐的选项
+      - 如果用户提供一个字母，使用该选项
+      - 如果用户提供自定义文本，验证其合理性并记录它
+      - 询问可选的额外理由: "您想为此选择添加任何具体推理吗？ (或者说 '继续' 以继续)"
 
-5. **Generate exploration.md**: After all decisions are made, create a comprehensive exploration document at `{FEATURE_DIR}/exploration.md` with the following structure:
+   d. **在工作记忆中记录决策**：
+      - 决策点
+      - 带有完整描述的选定选项
+      - 用户的理由 (如果提供) 或默认推理
+      - 拒绝的替代方案
+      - 接受的权衡
+
+   e. **移动到下一个决策点**，直到：
+      - 所有关键决策 (最多 5 个) 都已做出，或
+      - 用户发出完成信号 ("完成"、"够了")，或
+      - 剩余决策可以推迟到规划阶段
+
+5. **生成 exploration.md**: 做出所有决策后，在 `{FEATURE_DIR}/exploration.md` 创建全面的探索文档，结构如下：
 
    ```markdown
-   # Technical Exploration: [Feature Name]
+   # 技术探索: [功能名称]
 
-   **Created**: [YYYY-MM-DD HH:MM]
-   **Feature Specification**: [Link to spec.md]
+   **创建**: [YYYY-MM-DD HH:MM]
+   **功能规范**: [指向 spec.md 的链接]
 
-   ## Executive Summary
+   ## 执行摘要
 
-   This document captures key technical architecture decisions made during the exploration phase. These decisions will guide the implementation planning process.
+   本文档记录了探索阶段做出的关键技术架构决策。这些决策将指导实施规划过程。
 
-   **Total Decisions**: [N]
-   **Critical Path Items**: [List any decisions that block others]
+   **总决策数**: [N]
+   **关键路径项目**: [列出阻塞其他决策的任何决策]
 
-   ## Decision Summary
+   ## 决策摘要
 
-   | # | Decision Point | Selected Option | Impact | Status |
+   | # | 决策点 | 选定选项 | 影响 | 状态 |
    |---|----------------|-----------------|--------|--------|
-   | 1 | [Category] | [Choice] | High/Medium/Low | Decided |
-   | 2 | [Category] | [Choice] | High/Medium/Low | Decided |
+   | 1 | [类别] | [选择] | 高/中/低 | 已决定 |
+   | 2 | [类别] | [选择] | 高/中/低 | 已决定 |
    | ... | ... | ... | ... | ... |
 
    ---
 
-   ## Detailed Decisions
+   ## 详细决策
 
-   ### Decision 1: [Decision Point Title]
+   ### 决策 1: [决策点标题]
 
-   **Category**: [Backend/Frontend/Database/Architecture/Deployment/Integration/Security/Testing]
-   **Priority**: [High/Medium/Low]
-   **Date Decided**: [YYYY-MM-DD]
+   **类别**: [后端/前端/数据库/架构/部署/集成/安全/测试]
+   **优先级**: [高/中/低]
+   **决定日期**: [YYYY-MM-DD]
 
-   #### Context
-   [Why this decision needed to be made, what problem it solves, relevant spec requirements]
+   #### 背景
+   [为什么需要做出此决策，它解决了什么问题，相关规范需求]
 
-   #### Options Considered
+   #### 考虑的选项
 
-   **Option A: [Name]**
-   - **Description**: [What it is]
-   - **Pros**: [Advantages]
-   - **Cons**: [Disadvantages]
-   - **Effort**: [Low/Medium/High]
+   **选项 A: [名称]**
+   - **描述**: [它是什么]
+   - **优点**: [优势]
+   - **缺点**: [劣势]
+   - **工作量**: [低/中/高]
 
-   **Option B: [Name]**
-   - **Description**: [What it is]
-   - **Pros**: [Advantages]
-   - **Cons**: [Disadvantages]
-   - **Effort**: [Low/Medium/High]
+   **选项 B: [名称]**
+   - **描述**: [它是什么]
+   - **优点**: [优势]
+   - **缺点**: [劣势]
+   - **工作量**: [低/中/高]
 
-   [Additional options if applicable...]
+   [如果适用，附加选项...]
 
-   #### Selected Option
+   #### 选定选项
 
-   **Choice**: Option [X] - [Name]
+   **选择**: 选项 [X] - [名称]
 
-   **Rationale**: [Why this option was chosen - include user's reasoning if provided, otherwise use recommendation reasoning]
+   **理由**: [为什么选择此选项 - 包括用户的推理 (如果提供)，否则使用推荐推理]
 
-   **Trade-offs Accepted**: [What we're giving up or risks we're accepting]
+   **接受的权衡**: [我们放弃的内容或接受的风险]
 
-   **Alternatives Rejected**: [Why other options weren't chosen]
+   **拒绝的替代方案**: [为什么没有选择其他选项]
 
-   #### Implementation Implications
+   #### 实施影响
 
-   - [Impact on architecture]
-   - [Key dependencies this introduces]
-   - [Required skills or learning curve]
-   - [Integration points with other decisions]
-
-   ---
-
-   [Repeat for each decision...]
+   - [对架构的影响]
+   - [引入的关键依赖关系]
+   - [所需技能或学习曲线]
+   - [与其他决策的集成点]
 
    ---
 
-   ## Risk Assessment
+   [对每个决策重复...]
 
-   ### Technical Risks
-   - [Risk 1]: [Mitigation strategy]
-   - [Risk 2]: [Mitigation strategy]
+   ---
 
-   ### Dependencies
-   - [External dependency 1]: [Impact if unavailable]
-   - [External dependency 2]: [Impact if unavailable]
+   ## 风险评估
 
-   ### Assumptions
-   - [Assumption 1]: [Validation approach]
-   - [Assumption 2]: [Validation approach]
+   ### 技术风险
+   - [风险 1]: [缓解策略]
+   - [风险 2]: [缓解策略]
 
-   ## Next Steps
+   ### 依赖关系
+   - [外部依赖 1]: [如果不可用时的影响]
+   - [外部依赖 2]: [如果不可用时的影响]
 
-   1. Review this exploration document with stakeholders if needed
-   2. Run `/speckit.plan` to create detailed implementation plan (this command will automatically load and incorporate these decisions as constraints)
-   3. Validate decisions during Phase 0 research if any uncertainties remain
+   ### 假设
+   - [假设 1]: [验证方法]
+   - [假设 2]: [验证方法]
 
-   ## Metadata
+   ## 后续步骤
 
-   - **Total Exploration Time**: [Approximate]
-   - **Decisions Made**: [N]
-   - **Deferred to Planning**: [List any decisions explicitly deferred]
-   - **Blocked Items**: [Any decisions that need external input]
+   1. 如果需要，与利益相关者一起审查此探索文档
+   2. 运行 `/speckit.plan` 创建详细的实施计划 (此命令将自动加载并将这些决策作为约束条件纳入)
+   3. 如果任何不确定性仍然存在，在阶段 0 研究期间验证决策
+
+   ## 元数据
+
+   - **总探索时间**: [大约]
+   - **做出的决策**: [N]
+   - **推迟到规划**: [列出明确推迟的任何决策]
+   - **阻塞项目**: [需要外部输入的任何决策]
    ```
 
-6. **Report completion**:
-   - Display the path to the generated exploration.md file
-   - Provide a summary of decisions made:
+6. **报告完成**：
+   - 显示生成的 exploration.md 文件的路径
+   - 提供所做决策的摘要：
      ```
-     ✓ Exploration complete!
-     
-     📁 Output: {FEATURE_DIR}/exploration.md
-     
-     📊 Summary:
-     - [N] technical decisions documented
-     - [N] alternatives evaluated
-     - [N] risks identified
-     
-     🎯 Key Decisions:
-     1. [Decision 1 summary]
-     2. [Decision 2 summary]
+     ✓ 探索完成！
+
+     📁 输出: {FEATURE_DIR}/exploration.md
+
+     📊 摘要：
+     - [N] 个技术决策已记录
+     - [N] 个替代方案已评估
+     - [N] 个风险已识别
+
+     🎯 关键决策：
+     1. [决策 1 摘要]
+     2. [决策 2 摘要]
      ...
-     
-     ➡️  Next: Run `/speckit.plan` to create implementation plan
-         (The plan command will automatically use these decisions as constraints)
+
+     ➡️  下一步: 运行 `/speckit.plan` 创建实施计划
+         (计划命令将自动使用这些决策作为约束条件)
      ```
 
-## Guidelines
+## 指南
 
-- **Stay focused**: Only explore decisions that materially impact implementation
-- **Be pragmatic**: Present realistic options suitable for the project context
-- **Document thoroughly**: Capture not just what was decided, but why
-- **Consider dependencies**: Note when decisions affect each other
-- **Balance depth and speed**: 5 decisions maximum keeps exploration focused
-- **Enable planning**: The output should make `/speckit.plan` more efficient and aligned
-- **Respect constraints**: Honor any technical constraints already in the specification
-- **Validate feasibility**: Ensure recommended options are actually viable for the use case
+- **保持专注**: 仅探索实质影响实施的决策
+- **务实**: 呈现适合项目上下文的现实选项
+- **彻底记录**: 捕获不仅决定了什么，而且为什么
+- **考虑依赖关系**: 注意决策何时相互影响
+- **平衡深度和速度**: 最多 5 个决策保持探索专注
+- **启用规划**: 输出应使 `/speckit.plan` 更高效和一致
+- **尊重约束**: 遵守规范中已有的任何技术约束
+- **验证可行性**: 确保推荐选项对用例实际可行
 
-## Anti-patterns to Avoid
+## 要避免的反模式
 
-- Asking about implementation details better suited for planning phase
-- Presenting options that contradict explicit spec requirements
-- Getting lost in bikeshedding (cosmetic/trivial choices)
-- Making decisions without explaining trade-offs
-- Overwhelming with too many options (stick to 2-3 per decision)
-- Forgetting to document the "why" behind choices
+- 询问更适合规划阶段的实施细节
+- 呈现与明确规范要求矛盾的选项
+- 陷入 bikeshedding (装饰性/琐碎选择)
+- 做出不解释权衡的决策
+- 用太多选项压倒一切 (每个决策坚持 2-3 个)
+- 忘记记录选择背后的"原因"
 
-## Integration with Other Commands
+## 与其他命令的集成
 
-- **Input from**: `/speckit.specify`, `/speckit.clarify` (optional)
-- **Output to**: `/speckit.plan` (which will read exploration.md automatically)
-- **Position in workflow**: Optional step between clarify and plan
-- **Can be skipped**: If decisions are straightforward or already documented in spec
-- **Can be re-run**: To revise decisions before planning if needed
+- **输入来自**: `/speckit.specify`、 `/speckit.clarify` (可选)
+- **输出到**: `/speckit.plan` (它将自动读取 exploration.md)
+- **工作流中的位置**: 澄清和计划之间的可选步骤
+- **可以跳过**: 如果决策简单或已在规范中记录
+- **可以重新运行**: 如果需要，在规划前修改决策
 
+## 上下文
+
+{ARGS}

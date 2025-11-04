@@ -1,626 +1,510 @@
 ---
-description: Interactively refine tasks.md and upstream documents (plan.md, spec.md) based on user feedback or analysis findings.
+description: 根据用户反馈或分析发现，交互式地优化 tasks.md 和上游文档 (plan.md, spec.md)。
 scripts:
   sh: scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks
   ps: scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks
 ---
 
-## User Input
+## 用户输入
 
 ```text
 $ARGUMENTS
 ```
 
-You **MUST** consider the user input before proceeding (if not empty).
+您**必须**在继续之前考虑用户输入 (如果不为空)。
 
-## Goal
+## 目标
 
-Provide an interactive refinement session where users can:
+提供一个交互式优化会话，用户可以：
 
-- Review generated `tasks.md` and identify issues
-- Discuss problems with AI interactively
-- Refine not just `tasks.md`, but also upstream documents (`plan.md`, `spec.md`) if needed
-- Ensure all documents remain consistent after refinement
-- Apply cascading updates when upstream documents are modified
+- 审查生成的 `tasks.md` 并识别问题
+- 与 AI 交互式地讨论问题
+- 不仅优化 `tasks.md`，还可以在需要时优化上游文档 (`plan.md`, `spec.md`)
+- 确保所有文档在优化后保持一致
+- 修改上游文档时应用级联更新
 
-## Operating Constraints
+## 操作约束
 
-**Interactive-First**: Present ONE issue/question at a time. Wait for user confirmation before applying any changes.
+**交互优先**: 一次呈现一个问题。在应用任何更改之前等待用户确认。
 
-**Non-Destructive**: Preserve all manual edits in unaffected sections. Only modify the specific sections related to refinement.
+**非破坏性**: 保留所有手动编辑的未受影响部分。仅修改与优化相关的特定部分。
 
-**Traceability**: Maintain a record of all modifications and their justifications.
+**可追溯性**: 维护所有修改及其理由的记录。
 
-**Constitution Authority**: Changes must not violate principles from `/memory/constitution.md`. Flag any constitution conflicts immediately.
+**宪法权威**: 更改不得违反 `/memory/constitution.md` 中的原则。立即标记任何宪法冲突。
 
-## Execution Steps
+## 执行步骤
 
-### 1. Load Context
+### 1. 加载上下文
 
-Run `{SCRIPT}` from repo root and parse JSON output to get absolute paths:
+从仓库根目录运行 `{SCRIPT}` 并解析 JSON 输出以获取绝对路径：
 
 - FEATURE_DIR
 - TASKS = FEATURE_DIR/tasks.md
 - PLAN = FEATURE_DIR/plan.md
 - SPEC = FEATURE_DIR/spec.md
 
-For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot' (or double-quote if possible: "I'm Groot").
+对于参数中的单引号，如 "I'm Groot"，使用转义语法: 例如 'I'\''m Groot' (或尽可能使用双引号: "I'm Groot")。
 
-Load all three documents into memory:
+将所有三个文档加载到内存中：
 
-- Parse `tasks.md` for task structure (ID, description, dependencies, phase)
-- Parse `plan.md` for technical context and architecture
-- Parse `spec.md` for requirements and user stories
-- Load `/memory/constitution.md` for principle validation
+- 解析 `tasks.md` 以获取任务结构 (ID、描述、依赖关系、阶段)
+- 解析 `plan.md` 以获取技术上下文和架构
+- 解析 `spec.md` 以获取需求和用户故事
+- 加载 `/memory/constitution.md` 以进行原则验证
 
-**Abort with error** if required files are missing. Instruct user to run `/speckit.tasks` first.
+**如果缺少必需文件，则中止并显示错误**。指示用户首先运行 `/speckit.tasks`。
 
-### 2. Identify Refinement Source
+### 2. 识别优化来源
 
-Determine what triggered this refinement session:
+确定是什么触发了此优化会话：
 
-**From `/speckit.analyze` findings**: If user previously ran analyze command with CRITICAL/HIGH issues
-- Present issues sorted by severity (CRITICAL first)
-- Check if user mentions specific issue from previous analysis in $ARGUMENTS
+**来自 `/speckit.analyze` 发现**: 如果用户之前运行了有关键/高问题的分析命令
+- 按严重性排序呈现问题 (首先是关键)
+- 检查用户是否在 $ARGUMENTS 中提到了先前分析中的特定问题
 
-**From user observation**: If user describes a problem they noticed
-- Ask clarifying questions to pinpoint the root document (spec.md, plan.md, or tasks.md)
+**来自用户观察**: 如果用户描述了注意到的问题
+- 询问澄清问题以查明根文档 (spec.md、plan.md 或 tasks.md)
 
-**From user prompt**: If user already described the issue in $ARGUMENTS
-- Extract the specific problem statement
-- Identify which document(s) are affected
+**来自用户提示**: 如果用户已经在 $ARGUMENTS 中描述了问题
+- 提取具体问题陈述
+- 确定哪些文档受到影响
 
-**If no clear source**: Ask: "What would you like to refine? (e.g., task order, missing requirements, inconsistent tech stack)"
+**如果没有明确来源**: 询问："您想优化什么？ (例如，任务顺序、缺失需求、不一致的技术栈)"
 
-### 3. Interactive Refinement Loop
+### 3. 交互式优化循环
 
-**CRITICAL**: Present ONE issue/question at a time. Maintain conversational flow.
+**关键**: 一次呈现**恰好一个问题**。保持对话流程。
 
-Maximum 10 refinement opportunities per session. After each refinement, ask: "Anything else to refine?" If user says "done", "stop", or confirms no more changes, proceed to validation.
+每个会话最多 10 个优化机会。每次优化后，询问："还有其他要优化的吗？" 如果用户说 "完成"、"停止" 或确认没有更多更改，继续验证。
 
-#### Per-Issue Workflow:
+#### 每个问题的工作流程：
 
-**A. Determine Root Cause**
+**A. 确定根本原因**
 
-Analyze whether the issue stems from:
+分析问题是否源于：
 
-- **tasks.md problem**: Wrong task order, missing tasks, incorrect dependencies, unclear descriptions, wrong phase placement
-- **plan.md problem**: Wrong tech stack, missing components, incorrect architecture, unclear technical decisions
-- **spec.md problem**: Unclear requirements, missing user stories, ambiguous acceptance criteria, missing edge cases
+- **tasks.md 问题**: 错误的任务顺序、缺失的任务、不正确的依赖关系、不清晰的描述、错误的阶段放置
+- **plan.md 问题**: 错误的技术栈、缺失的组件、不正确的架构、不清晰的技术决策
+- **spec.md 问题**: 不清晰的需求、缺失的用户故事、模糊的验收标准、缺失的边界情况
 
-Cite the specific content that causes the issue.
+引用导致问题的具体内容。
 
-**B. Propose Solutions with Impact Analysis**
+**B. 提出带有影响分析的解决方案**
 
-Format each refinement opportunity as a decision table:
+将每个优化机会格式化为决策表：
 
 ```markdown
-## Refinement [N]: [Issue Category]
+## 优化 [N]: [问题类别]
 
-**Root Cause**: [tasks.md | plan.md | spec.md]
+**根本原因**: [tasks.md | plan.md | spec.md]
 
-**Current State**: 
-[Quote relevant section from affected document]
+**当前状态**:
+[引用受影响文档中的相关部分]
 
-**Proposed Solutions**:
+**建议的解决方案**：
 
-| Option | Changes Required | Impact | Files Modified |
+| 选项 | 所需更改 | 影响 | 修改的文件 |
 |--------|------------------|--------|----------------|
-| A | [Specific change to tasks.md only] | Low - no upstream changes | tasks.md |
-| B | [Modify plan.md + regenerate tasks.md] | Medium - requires /speckit.tasks rerun | plan.md, tasks.md |
-| C | [Modify spec.md + plan.md + tasks.md] | High - requires /speckit.plan + /speckit.tasks rerun | spec.md, plan.md, tasks.md |
+| A | [仅对 tasks.md 的特定更改] | 低 - 无上游更改 | tasks.md |
+| B | [修改 plan.md + 重新生成 tasks.md] | 中 - 需要重新运行 /speckit.tasks | plan.md, tasks.md |
+| C | [修改 spec.md + plan.md + tasks.md] | 高 - 需要重新运行 /speckit.plan + /speckit.tasks | spec.md, plan.md, tasks.md |
 
-**Recommendation**: Option [X] - [Brief reasoning]
+**建议**: 选项 [X] - [简要推理]
 ```
 
-Present table to user and request selection: "Which option would you prefer: A, B, or C?"
+向用户呈现表格并请求选择："您更喜欢哪个选项：A、B 或 C？"
 
-**C. Apply Changes**
+**C. 应用更改**
 
-**If modifying tasks.md only**:
-- Update in-memory representation
-- Write modified file to disk
-- Confirm changes with user
+**如果仅修改 tasks.md**：
+- 更新内存中表示
+- 将修改后的文件写入磁盘
+- 与用户确认更改
 
-**If modifying plan.md**:
-- Update plan.md
-- Write to disk
-- Flag tasks.md as outdated
-- Recommend user run `/speckit.tasks` after session completes
+**如果修改 plan.md**：
+- 更新 plan.md
+- 写入磁盘
+- 将 tasks.md 标记为过时
+- 建议用户在会话完成后运行 `/speckit.tasks`
 
-**If modifying spec.md**:
-- Update spec.md
-- Write to disk
-- Flag plan.md and tasks.md as outdated
-- Recommend user run `/speckit.plan` then `/speckit.tasks` after session completes
+**如果修改 spec.md**：
+- 更新 spec.md
+- 写入磁盘
+- 将 plan.md 和 tasks.md 标记为过时
+- 建议用户在会话完成后运行 `/speckit.plan` 然后 `/speckit.tasks`
 
-### 4. Cascade Impact Tracking
+### 4. 级联影响跟踪
 
-After each modification:
+每次修改后：
 
-- Maintain a list of modified files
-- Track which downstream files need regeneration
-- Preserve formatting and structure of modified documents
-- Build a "downstream actions" summary
+- 维护修改后的文件列表
+- 跟踪哪些下游文件需要重新生成
+- 保留修改后文档的格式和结构
+- 构建"下游操作"摘要
 
-Example tracking:
+示例跟踪：
 
 ```
-Modifications Applied:
-✓ tasks.md - Updated task T015 description and moved to phase 2
-⚠ plan.md - Modified storage component (requires /speckit.tasks)
-⚠ spec.md - Updated user story 2 acceptance criteria (requires /speckit.plan + /speckit.tasks)
+应用的修改：
+✓ tasks.md - 更新了任务 T015 描述并移至第 2 阶段
+⚠ plan.md - 修改了存储组件 (需要 /speckit.tasks)
+⚠ spec.md - 更新了用户故事 2 验收标准 (需要 /speckit.plan + /speckit.tasks)
 ```
 
-### 5. Validation
+### 5. 验证
 
-After all refinements are complete (user confirms "done"):
+所有优化完成后 (用户确认 "完成")：
 
-**Consistency checks:**
+**一致性检查：**
 
-- Verify no contradictory statements remain across modified documents
-- Check terminology consistency (same terms used throughout)
-- Ensure task IDs remain sequential after any reordering
-- Validate Markdown structure is still valid
+- 验证修改后的文档中没有矛盾的陈述
+- 检查术语一致性 (全文使用相同的术语)
+- 确保任务 ID 在任何重新排序后保持顺序
+- 验证 Markdown 结构仍然有效
 
-**Constitution compliance:**
+**宪法合规性：**
 
-- Ensure changes don't violate `/memory/constitution.md` principles
-- Flag any violations for user confirmation
+- 确保更改不违反 `/memory/constitution.md` 原则
+- 标记任何违规以供用户确认
 
-**Cross-document validation:**
+**跨文档验证：**
 
-- Tasks reference correct phases, dependencies, file paths
-- Plan references still match spec requirements
-- Spec user stories align with plan capabilities
+- 任务引用正确的阶段、依赖关系、文件路径
+- 计划引用仍然与规范要求匹配
+- 规范用户故事与计划功能一致
 
-### 6. Report Completion
+### 6. 报告完成
 
-Output a structured completion report:
+输出结构化的完成报告：
 
 ```markdown
-## Refinement Summary
+## 优化摘要
 
-**Files Modified**:
-- [List of modified files with change descriptions]
+**修改的文件**：
+- [带有更改描述的修改文件列表]
 
-**Downstream Actions Required**:
-- [If plan.md modified] Run `/speckit.tasks` to regenerate tasks.md
-- [If spec.md modified] Run `/speckit.plan` then `/speckit.tasks`
+**所需的下游操作**：
+- [如果修改了 plan.md] 运行 `/speckit.tasks` 以重新生成 tasks.md
+- [如果修改了 spec.md] 运行 `/speckit.plan` 然后 `/speckit.tasks`
 
-**Changes Applied**:
-1. [Description of change 1]
-2. [Description of change 2]
+**应用的更改**：
+1. [更改 1 的描述]
+2. [更改 2 的描述]
 ...
 
-**Validation Results**:
-- ✓ Terminology consistency: PASS
-- ✓ Task ordering: VALID
-- ✓ Constitution compliance: PASS
-- [Other checks...]
+**验证结果**：
+- ✓ 术语一致性: 通过
+- ✓ 任务排序: 有效
+- ✓ 宪法合规性: 通过
+- [其他检查...]
 
-**Next Steps**: 
-[Recommended command to run based on modifications]
+**后续步骤**:
+[基于修改的推荐命令运行]
 ```
 
-If no changes were made, output:
+如果没有进行更改，则输出：
 
 ```markdown
-## Refinement Session Complete
+## 优化会话完成
 
-No refinements were applied. Your documents are in good shape!
+没有应用优化。您的文档状态良好！
 
-**Suggested Next Steps:**
-- Run `/speckit.implement` to start implementation
-- Run `/speckit.analyze` again to get detailed quality metrics
+**建议的后续步骤**：
+- 运行 `/speckit.implement` 开始实施
+- 再次运行 `/speckit.analyze` 以获取详细的质量指标
 ```
 
-## Behavior Rules
+## 行为规则
 
-- **Maximum 10 refinement opportunities** per session
-- **Always present ONE issue at a time** (no information overload)
-- **Never modify files without user confirmation** (confirm before each change)
-- **Preserve all manual edits** in unaffected sections
-- **If user says "done" or "stop"**: End session immediately with summary
-- **If no issues found**: Report "No refinements needed" and suggest `/speckit.implement`
-- **Maintain conversation context** across multiple refinements
-- **Show current/proposed state clearly** with diffs or clear quotes
-- **Explain impact** of each proposed change in user-friendly terms
+- **每个会话最多 10 个优化机会**
+- **始终一次呈现一个问题** (没有信息过载)
+- **未经用户确认，切勿修改文件** (每次更改前确认)
+- **保留所有手动编辑** 在不受影响的部分
+- **如果用户说 "完成" 或 "停止"**: 立即结束会话并摘要
+- **如果没有发现问题**: 报告 "不需要优化" 并建议 `/speckit.implement`
+- **在多个优化中保持对话上下文**
+- **清楚显示当前/建议状态** 使用差异或清晰引用
+- **用用户友好的术语解释** 每个建议更改的影响
 
-## Refinement Patterns
+## 优化模式
 
-### Pattern 1: Task Dependency Issues
+### 模式 1: 任务依赖关系问题
 
-**Symptom**: Task ordering problem, wrong dependencies, circular dependencies
+**症状**: 任务排序问题、错误的依赖关系、循环依赖关系
 
-**Detection**: 
-- Task A depends on Task B but appears before it in tasks.md
-- Missing prerequisite tasks
-- Task marked as parallelizable [P] but has dependencies
+**检测**:
+- 任务 A 依赖于任务 B，但在 tasks.md 中出现在它之前
+- 缺失先决条件任务
+- 任务标记为可并行化 [P] 但有依赖关系
 
-**Solution flow**:
-1. Show current task order and identified dependency issue
-2. Propose: Option A (reorder only), Option B (update plan.md architecture for clarity)
-3. Apply selected option
-4. Validate no circular dependencies remain
+**解决方案流程**：
+1. 显示当前任务顺序和识别的依赖关系问题
+2. 提出: 选项 A (仅重新排序)，选项 B (更新 plan.md 架构以明确清晰)
+3. 应用所选选项
+4. 验证没有循环依赖关系保留
 
-**Example**:
+### 模式 2: 技术栈不一致
 
-```
-## Refinement 1: Task Dependency Order
+**症状**: tasks.md 提到一种技术，但 plan.md 或 spec.md 使用不同的技术
 
-**Root Cause**: tasks.md
+**检测**：
+- tasks.md 说 "设置 Redis 集群" 但 plan.md 说 "内存缓存"
+- 任务中提到的数据库与计划的技术上下文不匹配
 
-**Current State**: 
-- T015 Implement user profile API
-- T020 Create User model
-- Note: T015 depends on T020 but appears first
+**解决方案流程**：
+1. 显示冲突的技术引用
+2. 提出: 选项 A (更新 tasks.md 以匹配计划)，选项 B (更新 plan.md 作为根本原因，重新生成任务)
+3. 询问哪种技术应该是规范的
+4. 应用到正确的文档
 
-**Proposed Solutions**:
+### 模式 3: 模糊或不清晰的任务
 
-| Option | Changes Required | Impact | Files Modified |
-|--------|------------------|--------|----------------|
-| A | Reorder T015 and T020; T020 now before T015 | Low - no upstream changes | tasks.md |
-| B | Update plan.md architecture section to clarify component dependencies + regenerate tasks.md | Medium - requires /speckit.tasks rerun | plan.md, tasks.md |
+**症状**: 任务描述模糊、不清晰或缺少关键细节
 
-**Recommendation**: Option A - Simple reordering fixes the dependency issue
-```
+**检测**：
+- 任务缺少文件路径
+- 任务使用不精确的动词 (例如，"处理"、"管理"、"修复")
+- 任务描述未指定应实施的内容
 
-### Pattern 2: Technology Stack Inconsistency
+**解决方案流程**：
+1. 显示不清晰的任务
+2. 询问用户："此任务具体应完成什么？"
+3. 提出: 选项 A (在 tasks.md 中澄清任务)，选项 B (追溯到 spec.md 以获取更清晰的需求)
+4. 应用澄清
 
-**Symptom**: tasks.md mentions one technology, but plan.md or spec.md uses different one
+### 模式 4: 缺失需求覆盖
 
-**Detection**:
-- tasks.md says "Setup Redis cluster" but plan.md says "in-memory cache"
-- Database mentioned in tasks doesn't match plan's technology context
+**症状**: spec.md 中的需求在 tasks.md 中没有相应的任务
 
-**Solution flow**:
-1. Show conflicting tech references
-2. Propose: Option A (update tasks.md to match plan), Option B (update plan.md as root cause, regenerate tasks)
-3. Ask which technology should be canonical
-4. Apply to correct document
+**检测**：
+- 未映射到任何任务的用户故事或需求
+- spec.md 中的功能未出现在 tasks.md 阶段中
 
-**Example**:
+**解决方案流程**：
+1. 显示未覆盖的需求
+2. 提出: 选项 A (为此需求向 tasks.md 添加任务)，选项 B (删除/推迟 spec.md 中的需求)
+3. 如果是选项 A：询问任务应进入哪个阶段
+4. 应用任务
 
-```
-## Refinement 1: Technology Stack Inconsistency
+### 模式 5: 阶段组织问题
 
-**Root Cause**: plan.md - Technical Context doesn't match tasks
+**症状**: 任务在错误的阶段，或阶段结构与依赖关系不一致
 
-**Current State**:
-- plan.md Storage: "In-memory cache"
-- tasks.md T020: "Setup Redis cluster"
+**检测**：
+- 基础任务后的设置任务
+- 用户故事任务顺序错误
+- 完全缺失设置/基础阶段
 
-**Proposed Solutions**:
+**解决方案流程**：
+1. 显示阶段结构和问题
+2. 解释为什么阶段排序很重要
+3. 提出重组
+4. 将更改应用到 tasks.md
 
-| Option | Changes Required | Impact | Files Modified |
-|--------|------------------|--------|----------------|
-| A | Update T020 description to use in-memory cache instead of Redis | Low - but plan.md still needs alignment | tasks.md |
-| B | Update plan.md Storage from "Redis" to "In-memory cache"; regenerate tasks.md | Medium - requires /speckit.tasks rerun | plan.md, tasks.md |
+## 与其他命令的集成
 
-**Recommendation**: Option B - Fix root cause in architecture layer
-```
-
-### Pattern 3: Ambiguous or Unclear Task
-
-**Symptom**: Task description is vague, unclear, or missing key details
-
-**Detection**:
-- Task missing file path
-- Task using imprecise verb (e.g., "handle", "manage", "fix")
-- Task description doesn't specify what should be implemented
-
-**Solution flow**:
-1. Show unclear task
-2. Ask user: "What specifically should this task accomplish?"
-3. Propose: Option A (clarify task in tasks.md), Option B (trace back to spec.md for clearer requirements)
-4. Apply clarification
-
-**Example**:
+### 工作流位置
 
 ```
-## Refinement 2: Ambiguous Task Description
-
-**Root Cause**: spec.md - Missing detailed acceptance criteria
-
-**Current State**:
-- spec.md User Story 2: "Users can manage projects"
-- No specific permission requirements defined
-- tasks.md T020: "Implement user permission check" (vague)
-
-**Proposed Solutions**:
-
-| Option | Changes Required | Impact | Files Modified |
-|--------|------------------|--------|----------------|
-| A | Expand T020 description with assumed permissions | Low - but assumptions may be wrong | tasks.md |
-| B | Update spec.md with detailed permission model; update plan.md; regenerate tasks.md | High - requires /speckit.plan + /speckit.tasks | spec.md, plan.md, tasks.md |
-
-**Recommendation**: Option B - Clarify requirements first
-
-**Clarification Questions**:
-What permissions should users have?
-- [ ] A - Role-based (Admin, Member, Viewer)
-- [ ] B - Fine-grained (separate CRUD permissions)  
-- [ ] C - Owner-based (only creator can manage)
-```
-
-### Pattern 4: Missing Requirements Coverage
-
-**Symptom**: Requirement from spec.md has no corresponding task in tasks.md
-
-**Detection**:
-- User story or requirement not mapped to any task
-- Feature in spec.md doesn't appear in tasks.md phases
-
-**Solution flow**:
-1. Show uncovered requirement
-2. Propose: Option A (add tasks to tasks.md for this requirement), Option B (remove/defer requirement in spec.md)
-3. If Option A: Ask which phase tasks should go in
-4. Apply tasks
-
-**Example**:
-
-```
-## Refinement 3: Missing Requirement Coverage
-
-**Root Cause**: spec.md requirement not mapped to tasks
-
-**Current State**:
-- spec.md User Story 3: "Users can export projects as CSV"
-- No corresponding tasks in tasks.md
-
-**Proposed Solutions**:
-
-| Option | Changes Required | Impact | Files Modified |
-|--------|------------------|--------|----------------|
-| A | Add export functionality tasks to User Story 3 phase in tasks.md | Low - no upstream changes | tasks.md |
-| B | Remove export feature from spec.md or defer to Phase 2 | Medium - reduces scope, but requires /speckit.tasks rerun | spec.md, tasks.md |
-
-**Recommendation**: Option A - Add tasks to support the requirement
-```
-
-### Pattern 5: Phase Organization Issue
-
-**Symptom**: Tasks in wrong phase, or phase structure doesn't align with dependencies
-
-**Detection**:
-- Setup tasks after foundational tasks
-- User story tasks in wrong order
-- Missing setup/foundational phase entirely
-
-**Solution flow**:
-1. Show phase structure and issue
-2. Explain why phase ordering matters
-3. Propose reorganization
-4. Apply changes to tasks.md
-
-**Example**:
-
-```
-## Refinement 4: Phase Organization Issue
-
-**Root Cause**: tasks.md - Incorrect phase sequencing
-
-**Current State**:
-- Phase 1: Setup (3 tasks)
-- Phase 2: User Story 2 (5 tasks)
-- Phase 3: Foundational - Database setup (should be Phase 2!)
-- Phase 4: User Story 1 (3 tasks)
-
-**Proposed Solutions**:
-
-| Option | Changes Required | Impact | Files Modified |
-|--------|------------------|--------|----------------|
-| A | Reorder phases: Setup → Foundational → User Stories by priority | Low - task list reorganization | tasks.md |
-| B | Review plan.md dependencies; verify phase order aligns with architecture | Medium - may require regeneration | plan.md, tasks.md |
-
-**Recommendation**: Option A - Fix the ordering immediately
-```
-
-## Integration with Other Commands
-
-### Workflow Position
-
-```
-/speckit.specify 
+/speckit.specify
     ↓
-/speckit.plan 
+/speckit.plan
     ↓
-/speckit.tasks 
+/speckit.tasks
     ↓
-/speckit.analyze (optional - identify issues)
+/speckit.analyze (可选 - 识别问题)
     ↓
-/speckit.refine (NEW - fix identified issues)
+/speckit.refine (新增 - 修复识别的问题)
     ↓
-/speckit.implement (execute refined tasks)
+/speckit.implement (执行优化的任务)
 ```
 
-### Cross-Command Guidance
+### 跨命令指导
 
-- **After `/speckit.analyze`**: Use `/speckit.refine` to fix identified CRITICAL/HIGH issues
-- **After `/speckit.refine` modifies plan.md**: User must run `/speckit.tasks` to regenerate tasks
-- **After `/speckit.refine` modifies spec.md**: User must run `/speckit.plan` then `/speckit.tasks`
-- **Before `/speckit.implement`**: `/speckit.refine` is optional but recommended if issues found
+- **在 `/speckit.analyze` 之后**: 使用 `/speckit.refine` 修复识别的关键/高问题
+- **在 `/speckit.refine` 修改 plan.md 之后**: 用户必须运行 `/speckit.tasks` 以重新生成任务
+- **在 `/speckit.refine` 修改 spec.md 之后**: 用户必须运行 `/speckit.plan` 然后 `/speckit.tasks`
+- **在 `/speckit.implement` 之前**: `/speckit.refine` 是可选的，但如果发现问题则推荐
 
-## Examples
+## 示例
 
-### Example 1: Fixing Task Order
+### 示例 1: 修复任务顺序
 
 ```
-User Input:
-/speckit.refine T015 depends on T020 but T015 is listed first
+用户输入：
+/speckit.refine T015 依赖于 T020 但 T015 列在前面
 
-AI Output:
-## Refinement 1: Task Dependency Order
+AI 输出：
+## 优化 1: 任务依赖关系顺序
 
-**Root Cause**: tasks.md
+**根本原因**: tasks.md
 
-**Current State**: 
-- T015 Implement user profile API  
-- T020 Create User model
+**当前状态**:
+- T015 实施用户配置文件 API
+- T020 创建用户模型
 
-**Proposed Solutions**:
+**建议的解决方案**：
 
-| Option | Changes Required | Impact | Files Modified |
+| 选项 | 所需更改 | 影响 | 修改的文件 |
 |--------|------------------|--------|----------------|
-| A | Reorder: Move T020 before T015 | Low - no upstream changes | tasks.md |
-| B | Update plan.md architecture; regenerate tasks.md | Medium - requires /speckit.tasks | plan.md, tasks.md |
+| A | 重新排序：将 T020 移至 T015 之前 | 低 - 无上游更改 | tasks.md |
+| B | 更新 plan.md 架构；重新生成 tasks.md | 中 - 需要 /speckit.tasks | plan.md, tasks.md |
 
-**Recommendation**: Option A
+**建议**: 选项 A
 
-User: A
+用户: A
 
-AI continues:
-✓ Updated tasks.md
-  - Moved T020 (Create User model) before T015
-  - Updated dependency markers
-  - Verified no new conflicts
+AI 继续：
+✓ 已更新 tasks.md
+  - 将 T020 (创建用户模型) 移至 T015 之前
+  - 更新了依赖关系标记
+  - 验证没有新的冲突
 ```
 
-### Example 2: Technology Stack Inconsistency
+### 示例 2: 技术栈不一致
 
 ```
-User Input:
-/speckit.refine tasks.md mentions Redis but plan.md doesn't have Redis in tech stack
+用户输入：
+/speckit.refine tasks.md 提到 Redis 但 plan.md 的技术栈中没有 Redis
 
-AI Output:
-## Refinement 1: Technology Stack Inconsistency
+AI 输出：
+## 优化 1: 技术栈不一致
 
-**Root Cause**: plan.md - Technical Context missing Redis
+**根本原因**: plan.md - 技术上下文缺少 Redis
 
-**Current State**:
-- plan.md Storage: "In-memory cache with periodic snapshots"
-- tasks.md T020: "Setup Redis cluster"
+**当前状态**：
+- plan.md 存储："内存缓存与定期快照"
+- tasks.md T020: "设置 Redis 集群"
 
-**Proposed Solutions**:
+**建议的解决方案**：
 
-| Option | Changes Required | Impact | Files Modified |
+| 选项 | 所需更改 | 影响 | 修改的文件 |
 |--------|------------------|--------|----------------|
-| A | Update T020 to use in-memory cache pattern | Low - matches plan | tasks.md |
-| B | Update plan.md Storage to include Redis; regenerate tasks.md | Medium - changes architecture | plan.md, tasks.md |
+| A | 更新 T020 以使用内存缓存模式而不是 Redis | 低 - 但 plan.md 仍然需要对齐 | tasks.md |
+| B | 更新 plan.md 存储以包含 Redis；重新生成 tasks.md | 中 - 更改架构 | plan.md, tasks.md |
 
-**Recommendation**: Option B - Fix architecture first
+**建议**: 选项 B - 首先修复根本原因
 
-User: B
+用户: B
 
-AI continues:
-✓ Updated plan.md
-  - Changed Storage from "In-memory cache" to "Redis cluster with persistence"
-  - Updated Complexity Tracking
+AI 继续：
+✓ 已更新 plan.md
+  - 将存储从"内存缓存"更改为"具有持久性的 Redis 集群"
+  - 更新了复杂性跟踪
 
-⚠️ Action Required:
-Please run `/speckit.tasks` to regenerate tasks.md with updated architecture
+⚠️ 所需操作：
+请运行 `/speckit.tasks` 以使用更新的架构重新生成 tasks.md
 ```
 
-### Example 3: Clarifying Vague Requirements
+### 示例 3: 澄清模糊需求
 
 ```
-User Input:
-/speckit.refine T020 "Implement user permission check" is too vague
+用户输入：
+/speckit.refine T020 "实施用户权限检查" 太模糊了
 
-AI Output:
-## Refinement 1: Ambiguous Task Description
+AI 输出：
+## 优化 1: 模糊任务描述
 
-**Root Cause**: spec.md - User story lacks specific permission model
+**根本原因**: spec.md - 用户故事缺少具体的权限模型
 
-**Current State**:
-- spec.md User Story 2: "Users can manage projects"
-- No specific permission requirements defined
-- tasks.md T020: "Implement user permission check"
+**当前状态**：
+- spec.md 用户故事 2: "用户可以管理项目"
+- 没有定义具体的权限要求
+- tasks.md T020: "实施用户权限检查"
 
-**Proposed Solutions**:
+**建议的解决方案**：
 
-| Option | Changes Required | Impact | Files Modified |
+| 选项 | 所需更改 | 影响 | 修改的文件 |
 |--------|------------------|--------|----------------|
-| A | Expand T020 with example permissions | Low - assumes permission model | tasks.md |
-| B | Define permission model in spec.md; regenerate plan.md and tasks.md | High - requires /speckit.plan + /speckit.tasks | spec.md, plan.md, tasks.md |
+| A | 用假设的权限扩展 T020 描述 | 低 - 但假设可能是错误的 | tasks.md |
+| B | 在 spec.md 中更新详细的权限模型；更新 plan.md；重新生成 tasks.md | 高 - 需要 /speckit.plan + /speckit.tasks | spec.md, plan.md, tasks.md |
 
-**Recommendation**: Option B - Clarify requirements first
+**建议**: 选项 B - 首先澄清需求
 
-**Clarification Questions**:
-What permission model should users have?
+**澄清问题**：
+用户应该拥有什么权限模型？
 
-| Option | Model |
+| 选项 | 模型 |
 |--------|-------|
-| A | Role-based: Admin, Member, Viewer |
-| B | Fine-grained: Separate CRUD permissions per resource |
-| C | Owner-based: Only project creator can modify |
+| A | 基于角色：管理员、成员、查看者 |
+| B | 细粒度：每个资源的单独 CRUD 权限 |
+| C | 基于所有者：只有创建者可以修改 |
 
-User: A
+用户: A
 
-AI continues:
-✓ Updated spec.md
-  - Added "Permission Model" section to User Story 2
-  - Defined three roles with specific capabilities
+AI 继续：
+✓ 已更新 spec.md
+  - 向用户故事 2 添加了"权限模型"部分
+  - 定义了具有具体功能的三个角色
 
-⚠️ Action Required:
-1. Run `/speckit.plan` to update technical architecture
-2. Run `/speckit.tasks` to regenerate tasks with permission-related subtasks
+⚠️ 所需操作：
+1. 运行 `/speckit.plan` 以更新技术架构
+2. 运行 `/speckit.tasks` 以使用与权限相关的子任务重新生成任务
 ```
 
-### Example 4: Missing Requirement Coverage
+### 示例 4: 缺失需求覆盖
 
 ```
-User Input:
-/speckit.refine spec.md mentions "export as PDF" but there are no tasks for it
+用户输入：
+/speckit.refine spec.md 提到 "导出为 PDF" 但没有相关任务
 
-AI Output:
-## Refinement 1: Missing Requirement Coverage
+AI 输出：
+## 优化 1: 缺失需求覆盖
 
-**Root Cause**: Requirement in spec.md not yet mapped to tasks
+**根本原因**: spec.md 中的需求尚未映射到任务
 
-**Current State**:
-- spec.md User Story 3: "Users can export projects as PDF"
-- No corresponding tasks in tasks.md
+**当前状态**：
+- spec.md 用户故事 3: "用户可以将项目导出为 PDF"
+- tasks.md 中没有相应的任务
 
-**Proposed Solutions**:
+**建议的解决方案**：
 
-| Option | Changes Required | Impact | Files Modified |
+| 选项 | 所需更改 | 影响 | 修改的文件 |
 |--------|------------------|--------|----------------|
-| A | Add export tasks to User Story 3 phase | Low - adds 3-4 tasks | tasks.md |
-| B | Mark as deferred feature; remove from spec.md Phase 1 | Medium - reduces MVP scope | spec.md, tasks.md |
+| A | 向 tasks.md 中的用户故事 3 阶段添加导出功能任务 | 低 - 添加 3-4 个任务 | tasks.md |
+| B | 从 spec.md 中删除导出功能或推迟到第 2 阶段 | 中 - 减少 MVP 范围 | spec.md, tasks.md |
 
-**Recommendation**: Option A - Add tasks to implement the feature
+**建议**: 选项 A - 添加任务以实施该功能
 
-User: A
+用户: A
 
-AI continues:
-✓ Updated tasks.md
-  - Added T018 [P] [US3] Setup PDF library in requirements.txt
-  - Added T019 [US3] Create PDF export service in src/services/pdf_exporter.py
-  - Added T020 [US3] Add export endpoint in src/routes/projects.py
-  - Added T021 [US3] Test PDF export with sample projects
+AI 继续：
+✓ 已更新 tasks.md
+  - 添加了 T018 [P] [US3] 在 requirements.txt 中设置 PDF 库
+  - 添加了 T019 [US3] 在 src/services/pdf_exporter.py 中创建 PDF 导出服务
+  - 添加了 T020 [US3] 在 src/routes/projects.py 中添加导出端点
+  - 添加了 T021 [US3] 使用示例项目测试 PDF 导出
 
-Phase 3 (User Story 3) now has 7 total tasks
+第 3 阶段 (用户故事 3) 现在有 7 个总任务
 ```
 
-## Key Principles
+## 关键原则
 
-### Spec-Driven Refinement
+### 规范驱动的优化
 
-/speckit.refine embodies the core principle: when users find problems, trace them to their root cause. Don't just fix symptoms—fix the source document.
+/speckit.refine 体现了核心原则：当用户发现问题时，将它们追溯到其根本原因。不要只修复症状——修复源文档。
 
-### Cascading Consistency
+### 级联一致性
 
-- Modifications to **spec.md** require regeneration of **plan.md** and **tasks.md**
-- Modifications to **plan.md** require regeneration of **tasks.md**
-- Modifications to **tasks.md** only affect that file
+- 对 **spec.md** 的修改需要重新生成 **plan.md** 和 **tasks.md**
+- 对 **plan.md** 的修改需要重新生成 **tasks.md**
+- 对 **tasks.md** 的修改仅影响该文件
 
-This maintains the integrity of the document dependency chain:
+这维护了文档依赖链的完整性：
 
 ```
 spec.md → plan.md → tasks.md → implementation
 ```
 
-### One Issue at a Time
+### 一次一个问题
 
-Present a single refinement opportunity, wait for user decision, apply change, then offer the next. This prevents cognitive overload and maintains clear decision history.
+呈现单个优化机会，等待用户决定，应用更改，然后提供下一个。这可以防止认知过载并保持清晰的决策历史。
 
-### User in Control
+### 用户掌控
 
-Every modification requires explicit user confirmation. The refinement session remains conversational and transparent.
+每次修改都需要明确的用户确认。优化会话保持对话式和透明性。
 
-## Context
+## 上下文
 
 {ARGS}
-
